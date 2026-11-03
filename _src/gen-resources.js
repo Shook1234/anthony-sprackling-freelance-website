@@ -10,83 +10,21 @@ const esc = (s) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const pad = (n) => String(n).padStart(2, "0");
 
-const head = (desc, ogTitle, ogImage) => `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Anthony Sprackling</title>
-<meta name="description" content="${esc(desc)}">
-<meta property="og:title" content="${esc(ogTitle)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:type" content="website">${ogImage ? `
-<meta property="og:image" content="https://anthonysprackling.com/assets/images/og/${ogImage}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
-<meta name="twitter:card" content="summary_large_image">` : ""}
-<link rel="icon" type="image/png" href="../assets/images/favicon.png">
-<link rel="stylesheet" href="../assets/css/styles.css?v=12">
-</head>
-<body>
-`;
+const S = require("./site.js");
 
-const navLinks = (cls) => `      <a href="../index.html#approach">Approach</a>
-      <a href="../index.html#process">Process</a>
-      <a href="../case-studies/index.html">Case studies</a>
-      <a href="../about.html">About</a>
-      <a href="index.html">Resources</a>
-      <a href="https://anthonysprackling.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter &#8599;</a>
-      <a class="btn btn--primary${cls}" href="../index.html#book">Book a call <span class="arrow">&rarr;</span></a>`;
+// o.path is the page's public URL (used for the canonical tag); o.title overrides the <title>.
+const head = (desc, ogTitle, ogImage, o = {}) =>
+  S.head({
+    title: o.title || `${ogTitle} | Anthony Sprackling`,
+    description: desc,
+    ogTitle,
+    path: o.path,
+    ogImage: ogImage ? { src: "/assets/images/og/" + ogImage, w: 1200, h: 627 } : null,
+    schema: o.schema,
+  });
 
-const header = `<header class="header">
-  <div class="shell header__inner">
-    <a class="brand" href="../index.html">Anthony<span>.</span>Sprackling</a>
-    <nav class="nav">
-${navLinks(" btn--sm")}
-    </nav>
-    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-menu">
-    <div class="shell">
-      <nav>
-${navLinks("").replace(/^      /gm, "        ")}
-      </nav>
-    </div>
-  </div>
-</header>
-`;
-
-const footer = `<footer class="footer">
-  <div class="shell footer__inner">
-    <div class="footer__top">
-      <div>
-        <a class="brand" href="../index.html">Anthony<span>.</span>Sprackling</a>
-        <p class="footer__tagline">
-          Creative strategy for growth-stage health &amp; wellness brands scaling on
-          Meta with persona-led ads and testing systems.
-        </p>
-      </div>
-      <div class="footer__links">
-        <a href="mailto:anthonysprackling@hotmail.com">anthonysprackling@hotmail.com</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
-        <a href="https://anthonysprackling.substack.com/" target="_blank" rel="noopener noreferrer">Newsletter &#8599;</a>
-        <a class="btn btn--primary btn--sm" href="../index.html#book">Book a call <span class="arrow">&rarr;</span></a>
-      </div>
-    </div>
-    <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> Anthony Sprackling. All rights reserved.</p>
-      <p>Persona-led creative strategy &middot; Meta ads</p>
-    </div>
-  </div>
-</footer>
-
-<script src="../assets/js/main.js?v=12"></script>
-<script src="../assets/js/resources.js?v=8"></script>
-</body>
-</html>
-`;
+const header = S.header("../");
+const footer = S.footer("../", ["main", "resources"]);
 
 const searchIcon = `<svg class="search__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
@@ -180,7 +118,9 @@ const toc = [
 const matrix =
   head(
     `${totalHooks} hook formulas plus ${totalOpeners} quick-fire openers for Meta ads, organised by emotion and level of awareness, with worked examples for health & wellness and alcohol-free brands.`,
-    "The Hook Matrix: 60 hook formulas for scroll-stopping Meta ads"
+    "The Hook Matrix: 60 hook formulas for scroll-stopping Meta ads",
+    null,
+    { path: "/resources/hook-matrix", title: "The Hook Matrix: 60 Hook Formulas for Meta Ads | Anthony Sprackling" }
   ) +
   header +
   `
@@ -392,7 +332,14 @@ fs.writeFileSync(path.join(OUT, "_gated", "hook-matrix.html"), gated);
 /* ============================== OPT-IN PAGES ============================== */
 // Every email-gated resource gets the same sign-up page; only the copy changes.
 function optinPage(c) {
-  return head(c.description, c.ogTitle, c.ogImage) +
+  return head(c.description, c.ogTitle, c.ogImage, {
+    path: "/resources/" + c.slug,
+    title: c.metaTitle,
+    schema: [
+      { "@type": "WebPage", "@id": S.SITE + "/resources/" + c.slug, name: c.ogTitle, description: c.description, url: S.SITE + "/resources/" + c.slug, author: S.authorRef, isPartOf: { "@id": S.WEBSITE_ID } },
+      S.breadcrumbs([["Home", "/"], ["Resources", "/resources/"], [c.title, "/resources/" + c.slug]]),
+    ],
+  }) +
   header +
   `
 <main>
@@ -488,6 +435,7 @@ fs.writeFileSync(
   path.join(OUT, "ad-copy-matrix.html"),
   optinPage({
     slug: "ad-copy-matrix",
+    metaTitle: `The Ad Copy Matrix: ${acm.total} Ad Frameworks for DTC Brands on Meta | Anthony Sprackling`,
     name: "the Ad Copy Matrix",
     description: `Get the free Ad Copy Matrix: ${acm.total} copy and script frameworks for DTC ads on Meta, tagged by format and level of awareness.`,
     ogTitle: `The Ad Copy Matrix: ${acm.total} ad frameworks for DTC brands on Meta`,
@@ -511,6 +459,7 @@ fs.writeFileSync(
   path.join(OUT, "hook-matrix.html"),
   optinPage({
     slug: "hook-matrix",
+    metaTitle: "The Hook Matrix: 60 Hook Formulas for Meta Ads | Anthony Sprackling",
     name: "the Hook Matrix",
     description: `Get the free Hook Matrix: ${totalHooks} hook formulas and ${totalOpeners} quick-fire openers for Meta ads, sorted by level of awareness.`,
     ogTitle: "The Hook Matrix: 60 hook formulas for scroll-stopping Meta ads",
@@ -534,6 +483,7 @@ fs.writeFileSync(
   path.join(OUT, "profitability-calculator.html"),
   optinPage({
     slug: "profitability-calculator",
+    metaTitle: "Meta Profitability Calculator: Break-even CPA and ROAS | Anthony Sprackling",
     name: "the calculator",
     ogImage: "profitability-calculator.png",
     description: "Get the free Meta Profitability Calculator: find the exact CPA and ROAS you need to make money on Meta, after every cost, including creative.",
@@ -557,8 +507,17 @@ fs.writeFileSync(
 /* ================================== HUB ================================== */
 const hub =
   head(
-    "Free creative strategy resources for Meta ads: hook banks, frameworks and playbooks used with growth-stage health & wellness brands.",
-    "The Creative Strategy Vault | Anthony Sprackling"
+    "Free creative strategy resources for Meta ads: hook banks, ad frameworks and a profitability calculator, built for DTC brands scaling on Meta.",
+    "The Creative Strategy Vault",
+    null,
+    {
+      path: "/resources/",
+      title: "Free Meta Ads Creative Strategy Resources | Anthony Sprackling",
+      schema: [
+        { "@type": "CollectionPage", "@id": S.SITE + "/resources/", name: "The Creative Strategy Vault", url: S.SITE + "/resources/", author: S.authorRef, isPartOf: { "@id": S.WEBSITE_ID } },
+        S.breadcrumbs([["Home", "/"], ["Resources", "/resources/"]]),
+      ],
+    }
   ) +
   header +
   `

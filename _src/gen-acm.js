@@ -202,7 +202,9 @@ ${list.map(videoCard).join("\n")}
   const page =
     head(
       `${total} copy and script frameworks for DTC ads on Meta: copy formulas, video script structures and static formats, tagged by awareness level with worked examples.`,
-      `The Ad Copy Matrix: ${total} ad frameworks for DTC brands on Meta`
+      `The Ad Copy Matrix: ${total} ad frameworks for DTC brands on Meta`,
+      null,
+      { path: "/resources/ad-copy-matrix", title: `The Ad Copy Matrix: ${total} Ad Frameworks for DTC Brands on Meta | Anthony Sprackling` }
     ) +
     header +
     `
