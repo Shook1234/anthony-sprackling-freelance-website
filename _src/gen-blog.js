@@ -268,7 +268,7 @@ fs.writeFileSync(
 - Works with: DTC (direct-to-consumer) brands, with a specialism in health & wellness. Also alcohol-free, e-commerce, retail, gaming, finance and SaaS.
 - Based in: London, UK. Works with brands worldwide.
 - Services: creative strategy, Meta ad account creative audits, customer research and personas, creative briefs and ad scripts, creative testing systems. Strategy and briefs, not ad production.
-- Results: 142% ROAS increase (functional wellness drinks brand), 54% lower CPA (US real estate brokerage), 44% ROAS increase (custom paint brand), 39% ROAS increase with 5x daily spend (sustainable office supplies brand), 26% year-on-year sales increase (music software brand).
+- Results: 30% ROAS increase, 25% lower CPA and 133% growth in monthly purchases while scaling spend 2.5x in 90 days (functional wellness drinks brand), 54% lower CPA (US real estate brokerage), 44% ROAS increase (custom paint brand), 39% ROAS increase with 5x daily spend (sustainable office supplies brand), 26% year-on-year sales increase (music software brand).
 - Contact: ${SITE}/#book or anthonysprackling@hotmail.com
 - LinkedIn: ${S.LINKS.linkedin}
 - X: ${S.LINKS.x}
