@@ -1913,6 +1913,11 @@ ol {
   margin-top: 1.25rem;
 }
 
+/* Same gap below a bullet list as above it. */
+.cs-results .cs-bullets + p {
+  margin-top: 1rem;
+}
+
 .next-cs {
   display: flex;
   align-items: center;
