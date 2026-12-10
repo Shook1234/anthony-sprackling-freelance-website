@@ -4528,10 +4528,6 @@ ol {
   color: var(--navy);
 }
 
-.cs-box__num span {
-  color: var(--blue);
-}
-
 .cs-box__metric {
   padding: 0.6rem 1.5rem 0;
   font-size: 1rem;

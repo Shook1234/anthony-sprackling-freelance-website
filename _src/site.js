@@ -3,7 +3,7 @@
 // and schema, so if you change who-I-am details here, change them there too.
 
 const SITE = "https://anthonysprackling.com";
-const CSS_V = 14;
+const CSS_V = 15;
 const MAIN_JS_V = 14;
 const RES_JS_V = 8;
 
