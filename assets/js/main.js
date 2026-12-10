@@ -277,8 +277,14 @@
 
     function show(i) {
       index = (i + slides.length) % slides.length;
+      var len = slides.length;
       slides.forEach(function (s, n) {
+        var isPrev = len > 2 && n === (index - 1 + len) % len;
+        var isNext = len > 1 && n === (index + 1) % len;
         s.classList.toggle("is-active", n === index);
+        s.classList.toggle("is-prev", n !== index && isPrev);
+        s.classList.toggle("is-next", n !== index && isNext && !isPrev);
+        s.setAttribute("aria-hidden", n === index ? "false" : "true");
       });
       dots.forEach(function (d, n) {
         d.classList.toggle("is-active", n === index);
@@ -316,6 +322,36 @@
         startAuto();
       });
     });
+
+    // Click a peeking neighbour to bring it forward.
+    slides.forEach(function (s, n) {
+      s.addEventListener("click", function () {
+        if (n === index) return;
+        show(n);
+        startAuto();
+      });
+    });
+
+    // Swipe left/right on touch screens.
+    var stage = carousel.querySelector(".carousel__stage");
+    if (stage) {
+      var x0 = null;
+      var y0 = null;
+      stage.addEventListener("touchstart", function (e) {
+        x0 = e.touches[0].clientX;
+        y0 = e.touches[0].clientY;
+      }, { passive: true });
+      stage.addEventListener("touchend", function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0;
+        var dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+          show(index + (dx < 0 ? 1 : -1));
+          startAuto();
+        }
+      }, { passive: true });
+    }
 
     var section = carousel.closest("section");
     if (section) {
