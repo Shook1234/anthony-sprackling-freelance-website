@@ -57,9 +57,43 @@ export default {
     const slug = magnetFromPath(url.pathname);
     if (slug) return gate(request, env, url, slug);
 
+    if (url.pathname.endsWith(".mp4")) return serveVideo(request, env);
+
     return env.ASSETS.fetch(request);
   },
 };
+
+/* ---------- Video ---------- */
+// Static assets ignore Range requests, and Safari (every iPhone browser) won't play a
+// video without them, so answer those here. Files are a few MB each, so slicing in memory is fine.
+async function serveVideo(request, env) {
+  const range = request.headers.get("Range");
+  const headers = new Headers(request.headers);
+  headers.delete("Range");
+  if (range) headers.delete("If-None-Match");
+  const res = await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers }));
+  const out = new Headers(res.headers);
+  out.set("Accept-Ranges", "bytes");
+  out.set("X-Robots-Tag", "noindex, nofollow");
+
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (res.status !== 200 || request.method !== "GET" || !m || (!m[1] && !m[2])) {
+    return new Response(res.body, { status: res.status, headers: out });
+  }
+
+  const body = await res.arrayBuffer();
+  const size = body.byteLength;
+  const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start > end || start >= size) {
+    out.set("Content-Range", `bytes */${size}`);
+    out.delete("Content-Length");
+    return new Response(null, { status: 416, headers: out });
+  }
+  out.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  out.set("Content-Length", String(end - start + 1));
+  return new Response(body.slice(start, end + 1), { status: 206, headers: out });
+}
 
 /* ---------- Gate ---------- */
 function magnetFromPath(pathname) {

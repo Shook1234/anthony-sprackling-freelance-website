@@ -7,3 +7,12 @@
   Cache-Control: public, max-age=86400
 /assets/js/*
   Cache-Control: public, max-age=86400
+# Unlisted portfolio page: shared by link only, kept out of search engines
+/portfolio-2027-as/*
+  X-Robots-Tag: noindex, nofollow
+/portfolio-2027-as/media/*
+  Cache-Control: public, max-age=604800
+/portfolio-2027-as/ads/*
+  Cache-Control: public, max-age=604800
+/portfolio-2027-as/img/*
+  Cache-Control: public, max-age=604800
