@@ -46,13 +46,10 @@
     <h2 class="eyebrow pf-label">Some of the brands I've worked with</h2>
     <ul class="pf-brands">
       <li><img src="logos/moju.webp" alt="MOJU" width="634" height="224"></li>
-      <li><img src="logos/myota.webp" alt="Myota" width="240" height="135"></li>
+      <li><img src="logos/myota.webp" alt="Myota" width="634" height="224"></li>
       <li><img src="logos/westwood.webp" alt="Westwood Instruments" width="725" height="152"></li>
       <li><img src="logos/quotezone.webp" alt="Quotezone" width="649" height="177"></li>
       <li><img src="logos/skintique.webp" alt="Skintique" width="737" height="251"></li>
-      <li><span>Angela Caglia</span></li>
-      <li><span>Custom Paints</span></li>
-      <li><span>Cascayde</span></li>
       <li><img src="logos/heineken.webp" alt="Heineken" width="877" height="179"></li>
       <li><img src="logos/diageo.webp" alt="Diageo" width="519" height="142"></li>
       <li><img src="logos/footlocker.webp" alt="Foot Locker" width="717" height="142"></li>
@@ -60,7 +57,6 @@
       <li><img src="logos/superdrug.webp" alt="Superdrug" width="1024" height="255"></li>
       <li><img src="logos/o2.webp" alt="Virgin Media O2" width="459" height="236"></li>
       <li><img src="logos/ajbell.webp" alt="AJ Bell" width="570" height="203"></li>
-      <li><img src="logos/stena.webp" alt="Stena Line" width="663" height="255"></li>
     </ul>
 
     <h2 class="eyebrow pf-label">A few of the wins</h2>
@@ -102,21 +98,30 @@
   <div class="shell">
     <div class="pf-head reveal">
       <h2 class="display">Video <span class="text-blue">ads</span></h2>
-      <p>UGC, reaction demos, founder stories and AI animation. Press play on any of them.</p>
+      <p>UGC, reaction demos, founder stories and AI animation. Pick a style, or press play on any of them.</p>
+    </div>
+    <div class="pf-filters" data-target=".pf-videos" role="group" aria-label="Filter video ads" hidden>
+      <button type="button" data-group="" aria-pressed="true">All</button>
+      <button type="button" data-group="ugc" aria-pressed="false">UGC</button>
+      <button type="button" data-group="reaction" aria-pressed="false">Reaction demos</button>
+      <button type="button" data-group="demo" aria-pressed="false">Product demos</button>
+      <button type="button" data-group="educational" aria-pressed="false">Educational</button>
+      <button type="button" data-group="founder" aria-pressed="false">Founder story</button>
+      <button type="button" data-group="ai" aria-pressed="false">AI video</button>
+      <button type="button" data-group="listicle" aria-pressed="false">Listicles</button>
     </div>
     <div class="pf-videos">
-      <article class="pf-video">
+      <article class="pf-video" data-groups="ugc">
         <div class="pf-video__frame">
-          <span class="pf-tag">UGC</span>
-          <video controls playsinline preload="none" poster="img/moju-honey-lemon.webp" aria-label="MOJU video ad: Why I'm taking Honey Lemon shots every single day this winter">
-            <source src="media/moju-honey-lemon.mp4" type="video/mp4">
+          <span class="pf-tag">UGC skit</span>
+          <video controls playsinline preload="none" poster="img/moju-afternoon-slump.webp" aria-label="MOJU video ad: Hey, aren't you supposed to be working?">
+            <source src="media/moju-afternoon-slump.mp4" type="video/mp4">
           </video>
         </div>
-        <h3>“Why I'm taking Honey Lemon shots every single day this winter”</h3>
-        <p><strong>MOJU</strong> &middot; Winter immunity</p>
-        <p class="pf-result">£6K spend. The account's top-spending ad</p>
+        <h3>“Hey, aren't you supposed to be working?”</h3>
+        <p><strong>MOJU</strong> &middot; Coffee quitter, afternoon slump</p>
       </article>
-      <article class="pf-video">
+      <article class="pf-video" data-groups="reaction demo">
         <div class="pf-video__frame">
           <span class="pf-tag">Reaction demo</span>
           <video controls playsinline preload="none" poster="img/westwood-reaction.webp" aria-label="Westwood video ad: Are you kidding me, man?… This is insane!">
@@ -127,7 +132,7 @@
         <p><strong>Westwood</strong> &middot; First play of a new instrument</p>
         <p class="pf-result">£14.6K spend, 3.2x ROAS</p>
       </article>
-      <article class="pf-video">
+      <article class="pf-video" data-groups="ai">
         <div class="pf-video__frame">
           <span class="pf-tag">AI animation</span>
           <video controls playsinline preload="none" poster="img/quotezone-renewal.webp" aria-label="Quotezone video ad: Hold on, my car insurance renewal is how much?">
@@ -137,7 +142,7 @@
         <h3>“Hold on, my car insurance renewal is how much?”</h3>
         <p><strong>Quotezone</strong> &middot; Budget conscious, everything going up</p>
       </article>
-      <article class="pf-video">
+      <article class="pf-video" data-groups="demo">
         <div class="pf-video__frame">
           <span class="pf-tag">Product demo</span>
           <video controls playsinline preload="none" poster="img/custompaints-guessing.webp" aria-label="Custom Paints video ad: Tired of guessing how your finish will turn out?">
@@ -148,17 +153,17 @@
         <p><strong>Custom Paints</strong> &middot; Cautious converter, consistency</p>
         <p class="pf-result">$4.8K spend, 25.8x ROAS</p>
       </article>
-      <article class="pf-video">
+      <article class="pf-video" data-groups="ugc listicle">
         <div class="pf-video__frame">
-          <span class="pf-tag">UGC skit</span>
-          <video controls playsinline preload="none" poster="img/moju-afternoon-slump.webp" aria-label="MOJU video ad: Hey, aren't you supposed to be working?">
-            <source src="media/moju-afternoon-slump.mp4" type="video/mp4">
+          <span class="pf-tag">UGC</span>
+          <video controls playsinline preload="none" poster="img/moju-honey-lemon.webp" aria-label="MOJU video ad: Why I'm taking Honey Lemon shots every single day this winter">
+            <source src="media/moju-honey-lemon.mp4" type="video/mp4">
           </video>
         </div>
-        <h3>“Hey, aren't you supposed to be working?”</h3>
-        <p><strong>MOJU</strong> &middot; Coffee quitter, afternoon slump</p>
+        <h3>“Why I'm taking Honey Lemon shots every single day this winter”</h3>
+        <p><strong>MOJU</strong> &middot; Winter immunity</p>
       </article>
-      <article class="pf-video">
+      <article class="pf-video" data-groups="demo">
         <div class="pf-video__frame">
           <span class="pf-tag">Demo + testimonials</span>
           <video controls playsinline preload="none" poster="img/westwood-toolkit.webp" aria-label="Westwood video ad: A toolkit of industrial, cinematic sounds">
@@ -169,17 +174,17 @@
         <p><strong>Westwood</strong> &middot; Proof from working composers</p>
         <p class="pf-result">£22.6K spend, 3.4x ROAS</p>
       </article>
-      <article class="pf-video">
+      <article class="pf-video" data-groups="educational">
         <div class="pf-video__frame">
           <span class="pf-tag">Educational</span>
-          <video controls playsinline preload="none" poster="img/moju-coffee-debt.webp" aria-label="MOJU video ad: The more coffee you drink, the more tired you end up">
-            <source src="media/moju-coffee-debt.mp4" type="video/mp4">
+          <video controls playsinline preload="none" poster="img/moju-coffee-energy.webp" aria-label="MOJU video ad: Coffee doesn't actually give you energy">
+            <source src="media/moju-coffee-energy.mp4" type="video/mp4">
           </video>
         </div>
-        <h3>“The more coffee you drink, the more tired you end up”</h3>
+        <h3>“Coffee doesn't actually give you energy”</h3>
         <p><strong>MOJU</strong> &middot; Coffee quitter, the caffeine crash explained</p>
       </article>
-      <article class="pf-video">
+      <article class="pf-video" data-groups="ai">
         <div class="pf-video__frame">
           <span class="pf-tag">AI UGC</span>
           <video controls playsinline preload="none" poster="img/quotezone-man-cat.webp" aria-label="Quotezone video ad: Before you renew your car insurance…">
@@ -190,7 +195,17 @@
         <p><strong>Quotezone</strong> &middot; Convenience searcher</p>
         <p class="pf-result">£13.7K spend</p>
       </article>
-      <article class="pf-video">
+      <article class="pf-video" data-groups="ugc reaction">
+        <div class="pf-video__frame">
+          <span class="pf-tag">UGC reaction</span>
+          <video controls playsinline preload="none" poster="img/moju-worst-faces.webp" aria-label="MOJU video ad: These ginger shots have me pulling the worst faces, but feeling great">
+            <source src="media/moju-worst-faces.mp4" type="video/mp4">
+          </video>
+        </div>
+        <h3>“These ginger shots have me pulling the worst faces, but feeling great”</h3>
+        <p><strong>MOJU</strong> &middot; Honest first taste, caffeine-free mornings</p>
+      </article>
+      <article class="pf-video" data-groups="ai" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">AI animation</span>
           <video controls playsinline preload="none" poster="img/quotezone-worse-day.webp" aria-label="Quotezone video ad: Could your day get any worse?">
@@ -200,7 +215,7 @@
         <h3>“Could your day get any worse?”</h3>
         <p><strong>Quotezone</strong> &middot; Busy professional, one more job on the list</p>
       </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="ugc" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">UGC</span>
           <video controls playsinline preload="none" poster="img/moju-raw-ginger.webp" aria-label="MOJU video ad: I ate raw ginger every morning for a month so you don't have to">
@@ -211,7 +226,7 @@
         <p><strong>MOJU</strong> &middot; The hard way versus the easy way</p>
         <p class="pf-result">£1.4K spend</p>
       </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="founder" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">Founder story</span>
           <video controls playsinline preload="none" poster="img/westwood-founder.webp" aria-label="Westwood video ad: I used to spend a long time fighting sounds">
@@ -222,7 +237,7 @@
         <p><strong>Westwood</strong> &middot; Built by a composer, for composers</p>
         <p class="pf-result">£2.4K spend, 2.6x ROAS</p>
       </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="ai" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">AI UGC</span>
           <video controls playsinline preload="none" poster="img/quotezone-quick-tip.webp" aria-label="Quotezone video ad: Quick tip… do not just auto-renew">
@@ -233,17 +248,17 @@
         <p><strong>Quotezone</strong> &middot; Budget conscious, the cost of doing nothing</p>
         <p class="pf-result">£17.5K spend</p>
       </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="ugc reaction" data-extra>
         <div class="pf-video__frame">
-          <span class="pf-tag">Educational</span>
-          <video controls playsinline preload="none" poster="img/moju-soreness.webp" aria-label="MOJU video ad: That's soreness two days after a heavy session">
-            <source src="media/moju-soreness.mp4" type="video/mp4">
+          <span class="pf-tag">UGC mashup</span>
+          <video controls playsinline preload="none" poster="img/moju-this-will.webp" aria-label="MOJU video ad: Your coffee isn't giving you the kick you need, but this will">
+            <source src="media/moju-this-will.mp4" type="video/mp4">
           </video>
         </div>
-        <h3>“That's soreness two days after a heavy session”</h3>
-        <p><strong>MOJU</strong> &middot; Gym goer, recovery explained</p>
+        <h3>“Your coffee isn't giving you the kick you need, but this will”</h3>
+        <p><strong>MOJU</strong> &middot; Coffee quitter, sourcing and first reactions</p>
       </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="demo" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">Pain point</span>
           <video controls playsinline preload="none" poster="img/custompaints-redo.webp" aria-label="Custom Paints video ad: Ever had to redo a coat that should have been perfect?">
@@ -253,7 +268,17 @@
         <h3>“Ever had to redo a coat that should have been perfect?”</h3>
         <p><strong>Custom Paints</strong> &middot; Perfectionist hobbyist, repeatable finish</p>
       </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="educational" data-extra>
+        <div class="pf-video__frame">
+          <span class="pf-tag">Educational</span>
+          <video controls playsinline preload="none" poster="img/moju-soreness.webp" aria-label="MOJU video ad: That's soreness two days after a heavy session">
+            <source src="media/moju-soreness.mp4" type="video/mp4">
+          </video>
+        </div>
+        <h3>“That's soreness two days after a heavy session”</h3>
+        <p><strong>MOJU</strong> &middot; Gym goer, recovery explained</p>
+      </article>
+      <article class="pf-video" data-groups="demo" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">Product demo</span>
           <video controls playsinline preload="none" poster="img/cascayde-wrap-station.webp" aria-label="Cascayde video ad: Make wrapping a breeze this Christmas">
@@ -263,18 +288,7 @@
         <h3>“Make wrapping a breeze this Christmas”</h3>
         <p><strong>Cascayde</strong> &middot; Christmas wrapping without the mess</p>
       </article>
-      <article class="pf-video" data-extra>
-        <div class="pf-video__frame">
-          <span class="pf-tag">POV UGC</span>
-          <video controls playsinline preload="none" poster="img/moju-coffee-kick.webp" aria-label="MOJU video ad: POV: your coffee isn't giving you the kick you need">
-            <source src="media/moju-coffee-kick.mp4" type="video/mp4">
-          </video>
-        </div>
-        <h3>“POV: your coffee isn't giving you the kick you need”</h3>
-        <p><strong>MOJU</strong> &middot; Coffee quitter, extra strength ginger</p>
-        <p class="pf-result">£2K spend</p>
-      </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="demo" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">Product demo</span>
           <video controls playsinline preload="none" poster="img/westwood-rotor.webp" aria-label="Westwood video ad: It felt human from the first note">
@@ -285,17 +299,7 @@
         <p><strong>Westwood</strong> &middot; Hours of programming versus instant feel</p>
         <p class="pf-result">£3K spend, 2.7x ROAS</p>
       </article>
-      <article class="pf-video" data-extra>
-        <div class="pf-video__frame">
-          <span class="pf-tag">Desire led</span>
-          <video controls playsinline preload="none" poster="img/custompaints-design.webp" aria-label="Custom Paints video ad: Your design deserves more than just average paint">
-            <source src="media/custompaints-design.mp4" type="video/mp4">
-          </video>
-        </div>
-        <h3>“Your design deserves more than just average paint”</h3>
-        <p><strong>Custom Paints</strong> &middot; Perfectionist hobbyist, color and depth</p>
-      </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="ugc" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">UGC</span>
           <video controls playsinline preload="none" poster="img/moju-desk-crash.webp" aria-label="MOJU video ad: I used to fall asleep at my desk after lunch">
@@ -305,7 +309,17 @@
         <h3>“I used to fall asleep at my desk after lunch”</h3>
         <p><strong>MOJU</strong> &middot; Busy professional, 2pm wall</p>
       </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="demo" data-extra>
+        <div class="pf-video__frame">
+          <span class="pf-tag">Desire led</span>
+          <video controls playsinline preload="none" poster="img/custompaints-design.webp" aria-label="Custom Paints video ad: Your design deserves more than just average paint">
+            <source src="media/custompaints-design.mp4" type="video/mp4">
+          </video>
+        </div>
+        <h3>“Your design deserves more than just average paint”</h3>
+        <p><strong>Custom Paints</strong> &middot; Perfectionist hobbyist, color and depth</p>
+      </article>
+      <article class="pf-video" data-groups="listicle" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">Listicle</span>
           <video controls playsinline preload="none" poster="img/cascayde-three-reasons.webp" aria-label="Cascayde video ad: 3 reasons you NEED to try our paper tape">
@@ -315,7 +329,18 @@
         <h3>“3 reasons you NEED to try our paper tape”</h3>
         <p><strong>Cascayde</strong> &middot; Plastic-free without the compromise</p>
       </article>
-      <article class="pf-video" data-extra>
+      <article class="pf-video" data-groups="ugc" data-extra>
+        <div class="pf-video__frame">
+          <span class="pf-tag">POV UGC</span>
+          <video controls playsinline preload="none" poster="img/moju-coffee-kick.webp" aria-label="MOJU video ad: POV: your coffee isn't giving you the kick you need">
+            <source src="media/moju-coffee-kick.mp4" type="video/mp4">
+          </video>
+        </div>
+        <h3>“POV: your coffee isn't giving you the kick you need”</h3>
+        <p><strong>MOJU</strong> &middot; Coffee quitter, extra strength ginger</p>
+        <p class="pf-result">£2K spend</p>
+      </article>
+      <article class="pf-video" data-groups="demo" data-extra>
         <div class="pf-video__frame">
           <span class="pf-tag">Visual demo</span>
           <video controls playsinline preload="none" poster="img/custompaints-shimmer.webp" aria-label="Custom Paints video ad: Purple Shimmer. Color that turns heads">
@@ -326,7 +351,7 @@
         <p><strong>Custom Paints</strong> &middot; Perfectionist hobbyist, the finish sells itself</p>
       </article>
     </div>
-    <p class="pf-more" hidden><button type="button" class="btn btn--ghost">Show all 21 video ads</button></p>
+    <p class="pf-more" hidden><button type="button" class="btn btn--ghost">Show all 23 video ads</button></p>
   </div>
 </section>
 
@@ -334,128 +359,179 @@
   <div class="shell">
     <div class="pf-head reveal">
       <h2 class="display">Static <span class="text-blue">ads</span></h2>
-      <p>Different formats for different buyers. Tap any ad to see it full size.</p>
+      <p>Different formats for different buyers. Pick a style, or tap any ad to see it full size.</p>
+    </div>
+    <div class="pf-filters" data-target=".pf-statics" role="group" aria-label="Filter static ads" hidden>
+      <button type="button" data-group="" aria-pressed="true">All</button>
+      <button type="button" data-group="versus" aria-pressed="false">Us vs them</button>
+      <button type="button" data-group="results" aria-pressed="false">Results-focused</button>
+      <button type="button" data-group="lofi" aria-pressed="false">Lo-fi</button>
+      <button type="button" data-group="reviews" aria-pressed="false">Reviews</button>
+      <button type="button" data-group="benefits" aria-pressed="false">Benefit-led</button>
+      <button type="button" data-group="persona" aria-pressed="false">Persona-led</button>
     </div>
     <div class="pf-statics">
-      <figure class="pf-static">
+      <figure class="pf-static" data-groups="versus">
         <button type="button" class="pf-static__open" aria-label="View full size: Custom Paints, Us vs them">
           <img src="ads/custompaints-us-vs-them.webp" alt="Custom Paints ad comparing its aerosols with expensive brands on coverage, metal flake compatibility and cost" width="640" height="640" loading="lazy">
         </button>
         <figcaption><strong>Custom Paints</strong> &middot; Us vs them<span class="pf-result">$3.1K spend, 25.6x ROAS</span></figcaption>
       </figure>
-      <figure class="pf-static">
+      <figure class="pf-static" data-groups="benefits">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Energy without the crash, free gift">
+          <img src="ads/moju-morning-fire.webp" alt="MOJU ginger shot ad reading Morning fire. Zero crash, with a free shot glass offer" width="1080" height="1350" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; Energy without the crash, free gift</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="lofi">
         <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, MS Paint lo-fi, time-poor professional">
           <img src="ads/quotezone-paint.webp" alt="Quotezone ad drawn in an old paint program: car insurance should take minutes, not your whole weekend" width="640" height="640" loading="lazy">
         </button>
         <figcaption><strong>Quotezone</strong> &middot; MS Paint lo-fi, time-poor professional</figcaption>
       </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Winter flu, immunity duo">
-          <img src="ads/moju-winter-flu.webp" alt="MOJU ad reading Worried about winter flu, with two immunity shot bottles" width="462" height="824" loading="lazy">
-        </button>
-        <figcaption><strong>MOJU</strong> &middot; Winter flu, immunity duo</figcaption>
-      </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, Text from a friend">
-          <img src="ads/quotezone-texts.webp" alt="Quotezone ad styled as a text conversation about a car insurance renewal" width="640" height="640" loading="lazy">
-        </button>
-        <figcaption><strong>Quotezone</strong> &middot; Text from a friend</figcaption>
-      </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Coffee quitter, energy without caffeine">
-          <img src="ads/moju-boring-mornings.webp" alt="MOJU ginger shot ad with benefit call-outs around the bottle" width="476" height="476" loading="lazy">
-        </button>
-        <figcaption><strong>MOJU</strong> &middot; Coffee quitter, energy without caffeine</figcaption>
-      </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, Before and after, doll style">
-          <img src="ads/quotezone-before-after.webp" alt="Quotezone ad showing a stressed and then a happy doll before and after sorting car insurance" width="640" height="640" loading="lazy">
-        </button>
-        <figcaption><strong>Quotezone</strong> &middot; Before and after, doll style</figcaption>
-      </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, First-time shopper">
-          <img src="ads/quotezone-first-car.webp" alt="Quotezone ad reading First car? Start here, with an illustrated driver and car" width="1080" height="1350" loading="lazy">
-        </button>
-        <figcaption><strong>Quotezone</strong> &middot; First-time shopper</figcaption>
-      </figure>
-      <figure class="pf-static">
+      <figure class="pf-static" data-groups="results">
         <button type="button" class="pf-static__open" aria-label="View full size: Skintique, Results-focused skincare buyer">
           <img src="ads/skintique-results.webp" alt="Skintique ad reading Focused on results? Start with clinically proven formulas" width="524" height="933" loading="lazy">
         </button>
         <figcaption><strong>Skintique</strong> &middot; Results-focused skincare buyer</figcaption>
       </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, Flowchart, budget conscious">
-          <img src="ads/quotezone-flowchart.webp" alt="Quotezone flowchart ad asking Are you paying more than last year for your car insurance?" width="640" height="640" loading="lazy">
+      <figure class="pf-static" data-groups="reviews">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Customer review, daily habit">
+          <img src="ads/moju-daily-energy.webp" alt="MOJU ad reading Daily support for your energy, with a customer review and a shot for every day of the week" width="1080" height="1351" loading="lazy">
         </button>
-        <figcaption><strong>Quotezone</strong> &middot; Flowchart, budget conscious</figcaption>
+        <figcaption><strong>MOJU</strong> &middot; Customer review, daily habit</figcaption>
       </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Gym goer, recovery">
-          <img src="ads/moju-still-sore.webp" alt="MOJU turmeric shot ad reading Still sore from yesterday's session?" width="469" height="469" loading="lazy">
+      <figure class="pf-static" data-groups="lofi">
+        <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, Text from a friend">
+          <img src="ads/quotezone-texts.webp" alt="Quotezone ad styled as a text conversation about a car insurance renewal" width="640" height="640" loading="lazy">
         </button>
-        <figcaption><strong>MOJU</strong> &middot; Gym goer, recovery</figcaption>
+        <figcaption><strong>Quotezone</strong> &middot; Text from a friend</figcaption>
       </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: Custom Paints, Customer review and result">
-          <img src="ads/custompaints-review.webp" alt="Custom Paints ad pairing a customer recommendation with a bright green custom car" width="338" height="600" loading="lazy">
+      <figure class="pf-static" data-groups="benefits">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Ingredient breakdown">
+          <img src="ads/moju-half-bottle.webp" alt="MOJU ad reading Staying healthy really is this easy, with half the bottle showing its ingredients" width="1080" height="1080" loading="lazy">
         </button>
-        <figcaption><strong>Custom Paints</strong> &middot; Customer review and result</figcaption>
+        <figcaption><strong>MOJU</strong> &middot; Ingredient breakdown</figcaption>
       </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Family protector">
-          <img src="ads/moju-family.webp" alt="MOJU ad reading Give your family the natural defence they deserve" width="476" height="476" loading="lazy">
+      <figure class="pf-static" data-groups="lofi results">
+        <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, Before and after, doll style">
+          <img src="ads/quotezone-before-after.webp" alt="Quotezone ad showing a stressed and then a happy doll before and after sorting car insurance" width="640" height="640" loading="lazy">
         </button>
-        <figcaption><strong>MOJU</strong> &middot; Family protector</figcaption>
+        <figcaption><strong>Quotezone</strong> &middot; Before and after, doll style</figcaption>
       </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: Cascayde, The old way, crossed out">
-          <img src="ads/cascayde-crossed-out.webp" alt="Cascayde ad with plastic tape and shiny paper crossed out in favour of planet-friendly wrap" width="374" height="374" loading="lazy">
+      <figure class="pf-static" data-groups="benefits persona">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Coffee quitter, new morning ritual">
+          <img src="ads/moju-quit-coffee.webp" alt="MOJU ginger shot ad reading Quit coffee? Meet your new morning ritual" width="1080" height="1350" loading="lazy">
         </button>
-        <figcaption><strong>Cascayde</strong> &middot; The old way, crossed out</figcaption>
+        <figcaption><strong>MOJU</strong> &middot; Coffee quitter, new morning ritual</figcaption>
       </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Text from a friend, stiff joints">
-          <img src="ads/moju-texts.webp" alt="MOJU ad styled as a text conversation recommending turmeric shots" width="523" height="523" loading="lazy">
+      <figure class="pf-static" data-groups="persona">
+        <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, First-time shopper">
+          <img src="ads/quotezone-first-car.webp" alt="Quotezone ad reading First car? Start here, with an illustrated driver and car" width="1080" height="1350" loading="lazy">
         </button>
-        <figcaption><strong>MOJU</strong> &middot; Text from a friend, stiff joints</figcaption>
+        <figcaption><strong>Quotezone</strong> &middot; First-time shopper</figcaption>
       </figure>
-      <figure class="pf-static">
+      <figure class="pf-static" data-groups="results benefits">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Stiff joints, bold character">
+          <img src="ads/moju-less-achy.webp" alt="MOJU turmeric shot ad reading Feel less achy, naturally" width="1080" height="1350" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; Stiff joints, bold character</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="benefits">
         <button type="button" class="pf-static__open" aria-label="View full size: Westwood, Feature led demo">
           <img src="ads/westwood-chaos.webp" alt="Westwood ad reading Add a little chaos to your woodwinds, with product screenshots" width="292" height="294" loading="lazy">
         </button>
         <figcaption><strong>Westwood</strong> &middot; Feature led demo</figcaption>
       </figure>
-      <figure class="pf-static">
+      <figure class="pf-static" data-groups="results persona">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, 30 day results, family protector">
+          <img src="ads/moju-30-days.webp" alt="MOJU ad reading What 30 days of MOJU could look like for your family, with three benefits" width="1080" height="1080" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; 30 day results, family protector</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="lofi">
+        <button type="button" class="pf-static__open" aria-label="View full size: Quotezone, Flowchart, budget conscious">
+          <img src="ads/quotezone-flowchart.webp" alt="Quotezone flowchart ad asking Are you paying more than last year for your car insurance?" width="640" height="640" loading="lazy">
+        </button>
+        <figcaption><strong>Quotezone</strong> &middot; Flowchart, budget conscious</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="reviews results">
+        <button type="button" class="pf-static__open" aria-label="View full size: Custom Paints, Customer review and result">
+          <img src="ads/custompaints-review.webp" alt="Custom Paints ad pairing a customer recommendation with a bright green custom car" width="338" height="600" loading="lazy">
+        </button>
+        <figcaption><strong>Custom Paints</strong> &middot; Customer review and result</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="benefits">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Coffee quitter, energy without caffeine">
+          <img src="ads/moju-boring-mornings.webp" alt="MOJU ginger shot ad with benefit call-outs around the bottle" width="476" height="476" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; Coffee quitter, energy without caffeine</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="versus">
+        <button type="button" class="pf-static__open" aria-label="View full size: Cascayde, The old way, crossed out">
+          <img src="ads/cascayde-crossed-out.webp" alt="Cascayde ad with plastic tape and shiny paper crossed out in favour of planet-friendly wrap" width="374" height="374" loading="lazy">
+        </button>
+        <figcaption><strong>Cascayde</strong> &middot; The old way, crossed out</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="results benefits">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Recovery, benefit call-outs">
+          <img src="ads/moju-real-recovery.webp" alt="MOJU turmeric shot ad reading Discover what real recovery feels like" width="1080" height="1350" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; Recovery, benefit call-outs</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="versus">
         <button type="button" class="pf-static__open" aria-label="View full size: Skintique, Problem and solution">
           <img src="ads/skintique-problems.webp" alt="Skintique ad listing skincare buying problems beside the solution" width="532" height="534" loading="lazy">
         </button>
         <figcaption><strong>Skintique</strong> &middot; Problem and solution</figcaption>
       </figure>
-      <figure class="pf-static">
+      <figure class="pf-static" data-groups="benefits">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Winter flu, immunity duo">
+          <img src="ads/moju-winter-flu.webp" alt="MOJU ad reading Worried about winter flu, with two immunity shot bottles" width="462" height="824" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; Winter flu, immunity duo</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="lofi">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Text from a friend, stiff joints">
+          <img src="ads/moju-texts.webp" alt="MOJU ad styled as a text conversation recommending turmeric shots" width="523" height="523" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; Text from a friend, stiff joints</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="reviews">
         <button type="button" class="pf-static__open" aria-label="View full size: Cascayde, Customer review">
           <img src="ads/cascayde-review.webp" alt="Cascayde ad with a five star customer review of its paper tape" width="432" height="430" loading="lazy">
         </button>
         <figcaption><strong>Cascayde</strong> &middot; Customer review</figcaption>
       </figure>
-      <figure class="pf-static">
+      <figure class="pf-static" data-groups="benefits persona">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Gym goer, recovery">
+          <img src="ads/moju-still-sore.webp" alt="MOJU turmeric shot ad reading Still sore from yesterday's session?" width="469" height="469" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; Gym goer, recovery</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="reviews">
         <button type="button" class="pf-static__open" aria-label="View full size: Westwood, Customer quote">
           <img src="ads/westwood-best-piano.webp" alt="Westwood ad with the quote: I can say that it's so far the best piano library out there" width="305" height="302" loading="lazy">
         </button>
         <figcaption><strong>Westwood</strong> &middot; Customer quote</figcaption>
       </figure>
-      <figure class="pf-static">
-        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Immunity range">
-          <img src="ads/moju-squad.webp" alt="MOJU ad showing turmeric, power greens and honey lemon bottles as an immunity squad" width="522" height="525" loading="lazy">
+      <figure class="pf-static" data-groups="persona">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Family protector">
+          <img src="ads/moju-family.webp" alt="MOJU ad reading Give your family the natural defence they deserve" width="476" height="476" loading="lazy">
         </button>
-        <figcaption><strong>MOJU</strong> &middot; Immunity range</figcaption>
+        <figcaption><strong>MOJU</strong> &middot; Family protector</figcaption>
       </figure>
-      <figure class="pf-static">
+      <figure class="pf-static" data-groups="persona">
         <button type="button" class="pf-static__open" aria-label="View full size: Skintique, Knows skincare, short on time">
           <img src="ads/skintique-effortless.webp" alt="Skintique ad reading You know your skincare. We make finding it effortless" width="523" height="936" loading="lazy">
         </button>
         <figcaption><strong>Skintique</strong> &middot; Knows skincare, short on time</figcaption>
+      </figure>
+      <figure class="pf-static" data-groups="benefits">
+        <button type="button" class="pf-static__open" aria-label="View full size: MOJU, Immunity range">
+          <img src="ads/moju-squad.webp" alt="MOJU ad showing turmeric, power greens and honey lemon bottles as an immunity squad" width="522" height="525" loading="lazy">
+        </button>
+        <figcaption><strong>MOJU</strong> &middot; Immunity range</figcaption>
       </figure>
     </div>
   </div>

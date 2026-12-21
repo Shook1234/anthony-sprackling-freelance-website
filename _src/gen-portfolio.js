@@ -25,9 +25,8 @@ const STATS = [
 
 const BRANDS = [
   ["moju", "MOJU"], ["myota", "Myota"], ["westwood", "Westwood Instruments"], ["quotezone", "Quotezone"],
-  ["skintique", "Skintique"], [null, "Angela Caglia"], [null, "Custom Paints"], [null, "Cascayde"],
-  ["heineken", "Heineken"], ["diageo", "Diageo"], ["footlocker", "Foot Locker"], ["oculus", "Oculus"],
-  ["superdrug", "Superdrug"], ["o2", "Virgin Media O2"], ["ajbell", "AJ Bell"], ["stena", "Stena Line"],
+  ["skintique", "Skintique"], ["heineken", "Heineken"], ["diageo", "Diageo"], ["footlocker", "Foot Locker"],
+  ["oculus", "Oculus"], ["superdrug", "Superdrug"], ["o2", "Virgin Media O2"], ["ajbell", "AJ Bell"],
 ];
 
 const WINS = [
@@ -37,56 +36,76 @@ const WINS = [
   ["Custom Paints", "25.8x", "ROAS on one video ad", "Review mining found buyers the brand had never targeted."],
 ];
 
-// [file, format, hook, brand, angle, result]
+// Filter buttons above the videos: [group, label]
+const VIDEO_GROUPS = [
+  ["ugc", "UGC"], ["reaction", "Reaction demos"], ["demo", "Product demos"], ["educational", "Educational"],
+  ["founder", "Founder story"], ["ai", "AI video"], ["listicle", "Listicles"],
+];
+
+// [file, groups (space separated), format, hook, brand, angle, result]
 // Results: spend and ROAS from Meta. Only add a figure you can trace to an export or the CV.
 const VIDEOS = [
-  ["moju-honey-lemon", "UGC", "“Why I'm taking Honey Lemon shots every single day this winter”", "MOJU", "Winter immunity", "£6K spend. The account's top-spending ad"],
-  ["westwood-reaction", "Reaction demo", "“Are you kidding me, man?… This is insane!”", "Westwood", "First play of a new instrument", "£14.6K spend, 3.2x ROAS"],
-  ["quotezone-renewal", "AI animation", "“Hold on, my car insurance renewal is how much?”", "Quotezone", "Budget conscious, everything going up"],
-  ["custompaints-guessing", "Product demo", "“Tired of guessing how your finish will turn out?”", "Custom Paints", "Cautious converter, consistency", "$4.8K spend, 25.8x ROAS"],
-  ["moju-afternoon-slump", "UGC skit", "“Hey, aren't you supposed to be working?”", "MOJU", "Coffee quitter, afternoon slump"],
-  ["westwood-toolkit", "Demo + testimonials", "“A toolkit of industrial, cinematic sounds”", "Westwood", "Proof from working composers", "£22.6K spend, 3.4x ROAS"],
-  ["moju-coffee-debt", "Educational", "“The more coffee you drink, the more tired you end up”", "MOJU", "Coffee quitter, the caffeine crash explained"],
-  ["quotezone-man-cat", "AI UGC", "“Before you renew your car insurance…”", "Quotezone", "Convenience searcher", "£13.7K spend"],
-  ["quotezone-worse-day", "AI animation", "“Could your day get any worse?”", "Quotezone", "Busy professional, one more job on the list"],
-
-  ["moju-raw-ginger", "UGC", "“I ate raw ginger every morning for a month so you don't have to”", "MOJU", "The hard way versus the easy way", "£1.4K spend"],
-  ["westwood-founder", "Founder story", "“I used to spend a long time fighting sounds”", "Westwood", "Built by a composer, for composers", "£2.4K spend, 2.6x ROAS"],
-  ["quotezone-quick-tip", "AI UGC", "“Quick tip… do not just auto-renew”", "Quotezone", "Budget conscious, the cost of doing nothing", "£17.5K spend"],
-  ["moju-soreness", "Educational", "“That's soreness two days after a heavy session”", "MOJU", "Gym goer, recovery explained"],
-  ["custompaints-redo", "Pain point", "“Ever had to redo a coat that should have been perfect?”", "Custom Paints", "Perfectionist hobbyist, repeatable finish"],
-  ["cascayde-wrap-station", "Product demo", "“Make wrapping a breeze this Christmas”", "Cascayde", "Christmas wrapping without the mess"],
-  ["moju-coffee-kick", "POV UGC", "“POV: your coffee isn't giving you the kick you need”", "MOJU", "Coffee quitter, extra strength ginger", "£2K spend"],
-  ["westwood-rotor", "Product demo", "“It felt human from the first note”", "Westwood", "Hours of programming versus instant feel", "£3K spend, 2.7x ROAS"],
-  ["custompaints-design", "Desire led", "“Your design deserves more than just average paint”", "Custom Paints", "Perfectionist hobbyist, color and depth"],
-  ["moju-desk-crash", "UGC", "“I used to fall asleep at my desk after lunch”", "MOJU", "Busy professional, 2pm wall"],
-  ["cascayde-three-reasons", "Listicle", "“3 reasons you NEED to try our paper tape”", "Cascayde", "Plastic-free without the compromise"],
-  ["custompaints-shimmer", "Visual demo", "“Purple Shimmer. Color that turns heads”", "Custom Paints", "Perfectionist hobbyist, the finish sells itself"],
+  ["moju-afternoon-slump", "ugc", "UGC skit", "“Hey, aren't you supposed to be working?”", "MOJU", "Coffee quitter, afternoon slump"],
+  ["westwood-reaction", "reaction demo", "Reaction demo", "“Are you kidding me, man?… This is insane!”", "Westwood", "First play of a new instrument", "£14.6K spend, 3.2x ROAS"],
+  ["quotezone-renewal", "ai", "AI animation", "“Hold on, my car insurance renewal is how much?”", "Quotezone", "Budget conscious, everything going up"],
+  ["custompaints-guessing", "demo", "Product demo", "“Tired of guessing how your finish will turn out?”", "Custom Paints", "Cautious converter, consistency", "$4.8K spend, 25.8x ROAS"],
+  ["moju-honey-lemon", "ugc listicle", "UGC", "“Why I'm taking Honey Lemon shots every single day this winter”", "MOJU", "Winter immunity"],
+  ["westwood-toolkit", "demo", "Demo + testimonials", "“A toolkit of industrial, cinematic sounds”", "Westwood", "Proof from working composers", "£22.6K spend, 3.4x ROAS"],
+  ["moju-coffee-energy", "educational", "Educational", "“Coffee doesn't actually give you energy”", "MOJU", "Coffee quitter, the caffeine crash explained"],
+  ["quotezone-man-cat", "ai", "AI UGC", "“Before you renew your car insurance…”", "Quotezone", "Convenience searcher", "£13.7K spend"],
+  ["moju-worst-faces", "ugc reaction", "UGC reaction", "“These ginger shots have me pulling the worst faces, but feeling great”", "MOJU", "Honest first taste, caffeine-free mornings"],
+  ["quotezone-worse-day", "ai", "AI animation", "“Could your day get any worse?”", "Quotezone", "Busy professional, one more job on the list"],
+  ["moju-raw-ginger", "ugc", "UGC", "“I ate raw ginger every morning for a month so you don't have to”", "MOJU", "The hard way versus the easy way", "£1.4K spend"],
+  ["westwood-founder", "founder", "Founder story", "“I used to spend a long time fighting sounds”", "Westwood", "Built by a composer, for composers", "£2.4K spend, 2.6x ROAS"],
+  ["quotezone-quick-tip", "ai", "AI UGC", "“Quick tip… do not just auto-renew”", "Quotezone", "Budget conscious, the cost of doing nothing", "£17.5K spend"],
+  ["moju-this-will", "ugc reaction", "UGC mashup", "“Your coffee isn't giving you the kick you need, but this will”", "MOJU", "Coffee quitter, sourcing and first reactions"],
+  ["custompaints-redo", "demo", "Pain point", "“Ever had to redo a coat that should have been perfect?”", "Custom Paints", "Perfectionist hobbyist, repeatable finish"],
+  ["moju-soreness", "educational", "Educational", "“That's soreness two days after a heavy session”", "MOJU", "Gym goer, recovery explained"],
+  ["cascayde-wrap-station", "demo", "Product demo", "“Make wrapping a breeze this Christmas”", "Cascayde", "Christmas wrapping without the mess"],
+  ["westwood-rotor", "demo", "Product demo", "“It felt human from the first note”", "Westwood", "Hours of programming versus instant feel", "£3K spend, 2.7x ROAS"],
+  ["moju-desk-crash", "ugc", "UGC", "“I used to fall asleep at my desk after lunch”", "MOJU", "Busy professional, 2pm wall"],
+  ["custompaints-design", "demo", "Desire led", "“Your design deserves more than just average paint”", "Custom Paints", "Perfectionist hobbyist, color and depth"],
+  ["cascayde-three-reasons", "listicle", "Listicle", "“3 reasons you NEED to try our paper tape”", "Cascayde", "Plastic-free without the compromise"],
+  ["moju-coffee-kick", "ugc", "POV UGC", "“POV: your coffee isn't giving you the kick you need”", "MOJU", "Coffee quitter, extra strength ginger", "£2K spend"],
+  ["custompaints-shimmer", "demo", "Visual demo", "“Purple Shimmer. Color that turns heads”", "Custom Paints", "Perfectionist hobbyist, the finish sells itself"],
 ];
 const VIDEOS_SHOWN = 9;
 
-// [file, brand, concept, result, alt]
+// Filter buttons above the statics: [group, label]
+const STATIC_GROUPS = [
+  ["versus", "Us vs them"], ["results", "Results-focused"], ["lofi", "Lo-fi"],
+  ["reviews", "Reviews"], ["benefits", "Benefit-led"], ["persona", "Persona-led"],
+];
+
+// [file, groups (space separated), brand, concept, result, alt]
 const STATICS = [
-  ["custompaints-us-vs-them", "Custom Paints", "Us vs them", "$3.1K spend, 25.6x ROAS", "Custom Paints ad comparing its aerosols with expensive brands on coverage, metal flake compatibility and cost"],
-  ["quotezone-paint", "Quotezone", "MS Paint lo-fi, time-poor professional", "", "Quotezone ad drawn in an old paint program: car insurance should take minutes, not your whole weekend"],
-  ["moju-winter-flu", "MOJU", "Winter flu, immunity duo", "", "MOJU ad reading Worried about winter flu, with two immunity shot bottles"],
-  ["quotezone-texts", "Quotezone", "Text from a friend", "", "Quotezone ad styled as a text conversation about a car insurance renewal"],
-  ["moju-boring-mornings", "MOJU", "Coffee quitter, energy without caffeine", "", "MOJU ginger shot ad with benefit call-outs around the bottle"],
-  ["quotezone-before-after", "Quotezone", "Before and after, doll style", "", "Quotezone ad showing a stressed and then a happy doll before and after sorting car insurance"],
-  ["quotezone-first-car", "Quotezone", "First-time shopper", "", "Quotezone ad reading First car? Start here, with an illustrated driver and car"],
-  ["skintique-results", "Skintique", "Results-focused skincare buyer", "", "Skintique ad reading Focused on results? Start with clinically proven formulas"],
-  ["quotezone-flowchart", "Quotezone", "Flowchart, budget conscious", "", "Quotezone flowchart ad asking Are you paying more than last year for your car insurance?"],
-  ["moju-still-sore", "MOJU", "Gym goer, recovery", "", "MOJU turmeric shot ad reading Still sore from yesterday's session?"],
-  ["custompaints-review", "Custom Paints", "Customer review and result", "", "Custom Paints ad pairing a customer recommendation with a bright green custom car"],
-  ["moju-family", "MOJU", "Family protector", "", "MOJU ad reading Give your family the natural defence they deserve"],
-  ["cascayde-crossed-out", "Cascayde", "The old way, crossed out", "", "Cascayde ad with plastic tape and shiny paper crossed out in favour of planet-friendly wrap"],
-  ["moju-texts", "MOJU", "Text from a friend, stiff joints", "", "MOJU ad styled as a text conversation recommending turmeric shots"],
-  ["westwood-chaos", "Westwood", "Feature led demo", "", "Westwood ad reading Add a little chaos to your woodwinds, with product screenshots"],
-  ["skintique-problems", "Skintique", "Problem and solution", "", "Skintique ad listing skincare buying problems beside the solution"],
-  ["cascayde-review", "Cascayde", "Customer review", "", "Cascayde ad with a five star customer review of its paper tape"],
-  ["westwood-best-piano", "Westwood", "Customer quote", "", "Westwood ad with the quote: I can say that it's so far the best piano library out there"],
-  ["moju-squad", "MOJU", "Immunity range", "", "MOJU ad showing turmeric, power greens and honey lemon bottles as an immunity squad"],
-  ["skintique-effortless", "Skintique", "Knows skincare, short on time", "", "Skintique ad reading You know your skincare. We make finding it effortless"],
+  ["custompaints-us-vs-them", "versus", "Custom Paints", "Us vs them", "$3.1K spend, 25.6x ROAS", "Custom Paints ad comparing its aerosols with expensive brands on coverage, metal flake compatibility and cost"],
+  ["moju-morning-fire", "benefits", "MOJU", "Energy without the crash, free gift", "", "MOJU ginger shot ad reading Morning fire. Zero crash, with a free shot glass offer"],
+  ["quotezone-paint", "lofi", "Quotezone", "MS Paint lo-fi, time-poor professional", "", "Quotezone ad drawn in an old paint program: car insurance should take minutes, not your whole weekend"],
+  ["skintique-results", "results", "Skintique", "Results-focused skincare buyer", "", "Skintique ad reading Focused on results? Start with clinically proven formulas"],
+  ["moju-daily-energy", "reviews", "MOJU", "Customer review, daily habit", "", "MOJU ad reading Daily support for your energy, with a customer review and a shot for every day of the week"],
+  ["quotezone-texts", "lofi", "Quotezone", "Text from a friend", "", "Quotezone ad styled as a text conversation about a car insurance renewal"],
+  ["moju-half-bottle", "benefits", "MOJU", "Ingredient breakdown", "", "MOJU ad reading Staying healthy really is this easy, with half the bottle showing its ingredients"],
+  ["quotezone-before-after", "lofi results", "Quotezone", "Before and after, doll style", "", "Quotezone ad showing a stressed and then a happy doll before and after sorting car insurance"],
+  ["moju-quit-coffee", "benefits persona", "MOJU", "Coffee quitter, new morning ritual", "", "MOJU ginger shot ad reading Quit coffee? Meet your new morning ritual"],
+  ["quotezone-first-car", "persona", "Quotezone", "First-time shopper", "", "Quotezone ad reading First car? Start here, with an illustrated driver and car"],
+  ["moju-less-achy", "results benefits", "MOJU", "Stiff joints, bold character", "", "MOJU turmeric shot ad reading Feel less achy, naturally"],
+  ["westwood-chaos", "benefits", "Westwood", "Feature led demo", "", "Westwood ad reading Add a little chaos to your woodwinds, with product screenshots"],
+  ["moju-30-days", "results persona", "MOJU", "30 day results, family protector", "", "MOJU ad reading What 30 days of MOJU could look like for your family, with three benefits"],
+  ["quotezone-flowchart", "lofi", "Quotezone", "Flowchart, budget conscious", "", "Quotezone flowchart ad asking Are you paying more than last year for your car insurance?"],
+  ["custompaints-review", "reviews results", "Custom Paints", "Customer review and result", "", "Custom Paints ad pairing a customer recommendation with a bright green custom car"],
+  ["moju-boring-mornings", "benefits", "MOJU", "Coffee quitter, energy without caffeine", "", "MOJU ginger shot ad with benefit call-outs around the bottle"],
+  ["cascayde-crossed-out", "versus", "Cascayde", "The old way, crossed out", "", "Cascayde ad with plastic tape and shiny paper crossed out in favour of planet-friendly wrap"],
+  ["moju-real-recovery", "results benefits", "MOJU", "Recovery, benefit call-outs", "", "MOJU turmeric shot ad reading Discover what real recovery feels like"],
+  ["skintique-problems", "versus", "Skintique", "Problem and solution", "", "Skintique ad listing skincare buying problems beside the solution"],
+  ["moju-winter-flu", "benefits", "MOJU", "Winter flu, immunity duo", "", "MOJU ad reading Worried about winter flu, with two immunity shot bottles"],
+  ["moju-texts", "lofi", "MOJU", "Text from a friend, stiff joints", "", "MOJU ad styled as a text conversation recommending turmeric shots"],
+  ["cascayde-review", "reviews", "Cascayde", "Customer review", "", "Cascayde ad with a five star customer review of its paper tape"],
+  ["moju-still-sore", "benefits persona", "MOJU", "Gym goer, recovery", "", "MOJU turmeric shot ad reading Still sore from yesterday's session?"],
+  ["westwood-best-piano", "reviews", "Westwood", "Customer quote", "", "Westwood ad with the quote: I can say that it's so far the best piano library out there"],
+  ["moju-family", "persona", "MOJU", "Family protector", "", "MOJU ad reading Give your family the natural defence they deserve"],
+  ["skintique-effortless", "persona", "Skintique", "Knows skincare, short on time", "", "Skintique ad reading You know your skincare. We make finding it effortless"],
+  ["moju-squad", "benefits", "MOJU", "Immunity range", "", "MOJU ad showing turmeric, power greens and honey lemon bottles as an immunity squad"],
 ];
 
 const doc = (id) => `https://docs.google.com/document/d/${id}/view`;
@@ -147,7 +166,13 @@ const sectionHead = (a, b, note) => `    <div class="pf-head reveal">
     </div>`;
 
 /* ---------- Sections ---------- */
-const video = ([file, format, hook, brand, angle, result], i) => `      <article class="pf-video"${i >= VIDEOS_SHOWN ? " data-extra" : ""}>
+// Hidden until portfolio.js runs, so nobody sees buttons that do nothing
+const filters = (target, label, groups) => `    <div class="pf-filters" data-target="${target}" role="group" aria-label="${label}" hidden>
+      <button type="button" data-group="" aria-pressed="true">All</button>
+${groups.map(([g, l]) => `      <button type="button" data-group="${g}" aria-pressed="false">${esc(l)}</button>`).join("\n")}
+    </div>`;
+
+const video = ([file, groups, format, hook, brand, angle, result], i) => `      <article class="pf-video" data-groups="${groups}"${i >= VIDEOS_SHOWN ? " data-extra" : ""}>
         <div class="pf-video__frame">
           <span class="pf-tag">${esc(format)}</span>
           <video controls playsinline preload="none" poster="img/${file}.webp" aria-label="${esc(brand)} video ad: ${esc(hook.replace(/[“”]/g, ""))}">
@@ -158,7 +183,7 @@ const video = ([file, format, hook, brand, angle, result], i) => `      <article
         <p><strong>${esc(brand)}</strong> &middot; ${esc(angle)}</p>${result ? `\n        <p class="pf-result">${esc(result)}</p>` : ""}
       </article>`;
 
-const still = ([file, brand, concept, result, alt]) => `      <figure class="pf-static">
+const still = ([file, groups, brand, concept, result, alt]) => `      <figure class="pf-static" data-groups="${groups}">
         <button type="button" class="pf-static__open" aria-label="View full size: ${esc(brand)}, ${esc(concept)}">
           <img src="ads/${file}.webp" alt="${esc(alt)}" ${dims(`ads/${file}.webp`)} loading="lazy">
         </button>
@@ -238,7 +263,8 @@ ${WINS.map(([b, n, l, t]) => `      <li>
 <main>
 <section class="pf-section" id="video-ads">
   <div class="shell">
-${sectionHead("Video", "ads", "UGC, reaction demos, founder stories and AI animation. Press play on any of them.")}
+${sectionHead("Video", "ads", "UGC, reaction demos, founder stories and AI animation. Pick a style, or press play on any of them.")}
+${filters(".pf-videos", "Filter video ads", VIDEO_GROUPS)}
     <div class="pf-videos">
 ${VIDEOS.map(video).join("\n")}
     </div>
@@ -248,7 +274,8 @@ ${VIDEOS.map(video).join("\n")}
 
 <section class="pf-section pf-section--alt" id="static-ads">
   <div class="shell">
-${sectionHead("Static", "ads", "Different formats for different buyers. Tap any ad to see it full size.")}
+${sectionHead("Static", "ads", "Different formats for different buyers. Pick a style, or tap any ad to see it full size.")}
+${filters(".pf-statics", "Filter static ads", STATIC_GROUPS)}
     <div class="pf-statics">
 ${STATICS.map(still).join("\n")}
     </div>
@@ -324,6 +351,14 @@ ${PROCESS.map(([t, d], i) => `      <li><span class="pf-process__num">0${i + 1}<
 </html>
 `;
 
+// Every button must show something, and every ad must sit under at least one button
+for (const [list, groups] of [[VIDEOS, VIDEO_GROUPS], [STATICS, STATIC_GROUPS]]) {
+  const known = groups.map(([g]) => g);
+  const used = list.flatMap(([, g]) => g.split(" "));
+  for (const g of used) if (!known.includes(g)) throw new Error("Unknown group " + g);
+  for (const g of known) if (!used.includes(g)) throw new Error("Empty group " + g);
+  if (new Set(list.map(([f]) => f)).size !== list.length) throw new Error("Duplicate ad in list");
+}
 if (page.includes("—")) throw new Error("Em dash in page copy");
 for (const [f] of VIDEOS) for (const x of [`media/${f}.mp4`, `img/${f}.webp`]) if (!fs.existsSync(path.join(OUT, x))) throw new Error("Missing " + x);
 fs.writeFileSync(path.join(OUT, "index.html"), page);
