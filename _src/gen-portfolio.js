@@ -33,7 +33,7 @@ const WINS = [
   ["MOJU", "+30%", "ROAS in 3 months", "Purchases up 133% and CPA down 25%. My ads made up 80% of the account's top 10 spenders."],
   ["Westwood", "75%", "above Black Friday ROAS target", "Sales up 26% year on year, on a lower spend."],
   ["Cascayde", "5x", "daily spend in Q4", "Scaled at a 39% higher ROAS, using personas built from real customer reviews."],
-  ["Custom Paints", "25.8x", "ROAS on one video ad", "Review mining found buyers the brand had never targeted."],
+  ["Custom Paints", "58x", "ROAS for the brand", "Review mining found buyers the brand had never targeted."],
 ];
 
 // Filter buttons above the videos: [group, label]
