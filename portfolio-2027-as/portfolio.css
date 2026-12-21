@@ -110,6 +110,22 @@ html { scroll-padding-top: 1.5rem; }
 .pf-process h3 { margin-top: 1.25rem; font-family: var(--font-display); font-weight: 600; font-size: 1.4rem; line-height: 1.2; color: var(--navy); }
 .pf-process p { margin-top: 0.6rem; color: var(--muted); }
 
+/* ---------- About and kind words (About reuses the site's own .about styles) ---------- */
+.pf-about { margin: 0 0 3rem; }
+.pf-about .about__intro { font-size: 1.15rem; }
+.pf-about .about__intro:first-child { margin-top: 0; }
+#about .about-block { gap: 1.25rem; padding-block: 2.5rem; }
+#about .about-block:last-child { padding-bottom: 0; }
+#about .about-block__head { position: static; }
+#about .about-block h3 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.2; color: var(--navy); }
+
+.pf-words { display: grid; gap: 1.25rem; }
+.pf-words figure { display: flex; flex-direction: column; padding: 1.75rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--card); }
+.pf-words figure > span { height: 2.25rem; font-family: var(--font-display); font-weight: 600; font-size: 4rem; line-height: 1; color: var(--blue); }
+.pf-words blockquote { margin-block: 0.75rem 1.5rem; font-size: 1.08rem; line-height: 1.65; color: var(--navy); }
+.pf-words figcaption { margin-top: auto; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.pf-words strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--navy); }
+
 .pf-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
 
 /* ---------- Wider screens ---------- */
@@ -124,6 +140,7 @@ html { scroll-padding-top: 1.5rem; }
 }
 @media (min-width: 720px) {
   .pf-brief { grid-template-columns: 2fr 3fr; }
+  .pf-words { grid-template-columns: repeat(2, 1fr); }
 }
 @media (min-width: 1024px) {
   .pf-section { padding-block: 6.5rem; }

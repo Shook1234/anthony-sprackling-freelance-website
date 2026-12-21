@@ -73,8 +73,8 @@ const VIDEOS_SHOWN = 9;
 
 // Filter buttons above the statics: [group, label]
 const STATIC_GROUPS = [
-  ["versus", "Us vs them"], ["results", "Results-focused"], ["lofi", "Lo-fi"],
-  ["reviews", "Reviews"], ["benefits", "Benefit-led"], ["persona", "Persona-led"],
+  ["versus", "Us vs them"], ["persona", "Persona-led"], ["lofi", "Lo-fi"],
+  ["reviews", "Reviews"], ["benefits", "Benefit-led"],
 ];
 
 // [file, groups (space separated), brand, concept, result, alt]
@@ -82,21 +82,21 @@ const STATICS = [
   ["custompaints-us-vs-them", "versus", "Custom Paints", "Us vs them", "$3.1K spend, 25.6x ROAS", "Custom Paints ad comparing its aerosols with expensive brands on coverage, metal flake compatibility and cost"],
   ["moju-morning-fire", "benefits", "MOJU", "Energy without the crash, free gift", "", "MOJU ginger shot ad reading Morning fire. Zero crash, with a free shot glass offer"],
   ["quotezone-paint", "lofi", "Quotezone", "MS Paint lo-fi, time-poor professional", "", "Quotezone ad drawn in an old paint program: car insurance should take minutes, not your whole weekend"],
-  ["skintique-results", "results", "Skintique", "Results-focused skincare buyer", "", "Skintique ad reading Focused on results? Start with clinically proven formulas"],
+  ["skintique-results", "persona", "Skintique", "Results-focused skincare buyer", "", "Skintique ad reading Focused on results? Start with clinically proven formulas"],
   ["moju-daily-energy", "reviews", "MOJU", "Customer review, daily habit", "", "MOJU ad reading Daily support for your energy, with a customer review and a shot for every day of the week"],
   ["quotezone-texts", "lofi", "Quotezone", "Text from a friend", "", "Quotezone ad styled as a text conversation about a car insurance renewal"],
   ["moju-half-bottle", "benefits", "MOJU", "Ingredient breakdown", "", "MOJU ad reading Staying healthy really is this easy, with half the bottle showing its ingredients"],
-  ["quotezone-before-after", "lofi results", "Quotezone", "Before and after, doll style", "", "Quotezone ad showing a stressed and then a happy doll before and after sorting car insurance"],
+  ["quotezone-before-after", "lofi persona", "Quotezone", "Before and after, doll style", "", "Quotezone ad showing a stressed and then a happy doll before and after sorting car insurance"],
   ["moju-quit-coffee", "benefits persona", "MOJU", "Coffee quitter, new morning ritual", "", "MOJU ginger shot ad reading Quit coffee? Meet your new morning ritual"],
   ["quotezone-first-car", "persona", "Quotezone", "First-time shopper", "", "Quotezone ad reading First car? Start here, with an illustrated driver and car"],
-  ["moju-less-achy", "results benefits", "MOJU", "Stiff joints, bold character", "", "MOJU turmeric shot ad reading Feel less achy, naturally"],
+  ["moju-less-achy", "persona benefits", "MOJU", "Stiff joints, bold character", "", "MOJU turmeric shot ad reading Feel less achy, naturally"],
   ["westwood-chaos", "benefits", "Westwood", "Feature led demo", "", "Westwood ad reading Add a little chaos to your woodwinds, with product screenshots"],
-  ["moju-30-days", "results persona", "MOJU", "30 day results, family protector", "", "MOJU ad reading What 30 days of MOJU could look like for your family, with three benefits"],
+  ["moju-30-days", "persona", "MOJU", "30 day results, family protector", "", "MOJU ad reading What 30 days of MOJU could look like for your family, with three benefits"],
   ["quotezone-flowchart", "lofi", "Quotezone", "Flowchart, budget conscious", "", "Quotezone flowchart ad asking Are you paying more than last year for your car insurance?"],
-  ["custompaints-review", "reviews results", "Custom Paints", "Customer review and result", "", "Custom Paints ad pairing a customer recommendation with a bright green custom car"],
+  ["custompaints-review", "reviews persona", "Custom Paints", "Customer review and result", "", "Custom Paints ad pairing a customer recommendation with a bright green custom car"],
   ["moju-boring-mornings", "benefits", "MOJU", "Coffee quitter, energy without caffeine", "", "MOJU ginger shot ad with benefit call-outs around the bottle"],
   ["cascayde-crossed-out", "versus", "Cascayde", "The old way, crossed out", "", "Cascayde ad with plastic tape and shiny paper crossed out in favour of planet-friendly wrap"],
-  ["moju-real-recovery", "results benefits", "MOJU", "Recovery, benefit call-outs", "", "MOJU turmeric shot ad reading Discover what real recovery feels like"],
+  ["moju-real-recovery", "persona benefits", "MOJU", "Recovery, benefit call-outs", "", "MOJU turmeric shot ad reading Discover what real recovery feels like"],
   ["skintique-problems", "versus", "Skintique", "Problem and solution", "", "Skintique ad listing skincare buying problems beside the solution"],
   ["moju-winter-flu", "benefits", "MOJU", "Winter flu, immunity duo", "", "MOJU ad reading Worried about winter flu, with two immunity shot bottles"],
   ["moju-texts", "lofi", "MOJU", "Text from a friend, stiff joints", "", "MOJU ad styled as a text conversation recommending turmeric shots"],
@@ -149,6 +149,20 @@ const PROCESS = [
   ["Launch, learn, repeat", "Hook rate, hold rate and CPA. Winners get iterated, losers become insight, and it all feeds the next batch."],
 ];
 
+// Word for word from the CV: [quote, name, who they are]
+const KIND_WORDS = [
+  ["Anthony has been an absolute pleasure to work with. Nothing is ever too much, and his creative strategy is one of the best I've seen. Whether it's been a lead generation client or an ecom brand, he has always delivered exceptional results. If you're looking for a creative strategist or a media buyer, there's no one better.", "Heath Media", "Meta & Google ads agency behind $1.2B+ in client revenue for 5,000+ DTC brands"],
+  ["Anthony played a significant role in shaping MOJU's creative strategy across paid social, while providing hands-on management of ad campaigns. He contributed to improving the brand's creative volume, diversity and performance.", "MOJU", "8-figure DTC functional wellness drinks brand with multiple SKUs"],
+  ["Anthony has been great to work with. His communication is excellent. He is creative, insightful and dives deep into the task. We wouldn't hesitate to recommend him.", "Cascayde", "Sustainable DTC brand"],
+  ["Anthony joined us on a contract basis to support clients primarily with programmatic and paid social, but his role also straddled complex data and technology strategy. Would work with Anthony again in a heartbeat.", "Dentsu", "Global marketing network, 67,000+ people and $1.4B+ in media spend a year"],
+];
+
+// The About section is lifted from about.html, so edit it there and run this again
+const aboutPage = fs.readFileSync(path.join(__dirname, "..", "about.html"), "utf8");
+const aboutIntro = aboutPage.match(/<p class="about__intro[\s\S]*?<\/p>/g) || [];
+const aboutBlocks = aboutPage.match(/<section class="about-block">[\s\S]*?<\/section>/g) || [];
+if (aboutIntro.length !== 2 || aboutBlocks.length !== 3) throw new Error("about.html has changed shape, check the About section");
+
 /* ---------- Helpers ---------- */
 function size(rel) {
   const out = execFileSync("sips", ["-g", "pixelWidth", "-g", "pixelHeight", path.join(OUT, rel)], { encoding: "utf8" });
@@ -161,8 +175,7 @@ const dims = (rel) => {
 const down = `<span class="pf-jump__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
 
 const sectionHead = (a, b, note) => `    <div class="pf-head reveal">
-      <h2 class="display">${a} <span class="text-blue">${b}</span></h2>
-      <p>${note}</p>
+      <h2 class="display">${a} <span class="text-blue">${b}</span></h2>${note ? `\n      <p>${note}</p>` : ""}
     </div>`;
 
 /* ---------- Sections ---------- */
@@ -256,6 +269,8 @@ ${WINS.map(([b, n, l, t]) => `      <li>
       <a href="#static-ads">Static ads ${down}</a>
       <a href="#briefs">Briefs ${down}</a>
       <a href="#my-process">My process ${down}</a>
+      <a href="#about">About ${down}</a>
+      <a href="#kind-words">Kind words ${down}</a>
     </nav>
   </div>
 </header>
@@ -293,10 +308,38 @@ ${BRIEFS.map(brief).join("\n")}
 
 <section class="pf-section pf-section--alt" id="my-process">
   <div class="shell">
-${sectionHead("My", "process", "A loop, not a one-off. Every batch is more effective than the last.")}
+${sectionHead("My", "process")}
     <ol class="pf-process">
 ${PROCESS.map(([t, d], i) => `      <li><span class="pf-process__num">0${i + 1}</span><h3>${t}</h3><p>${esc(d)}</p></li>`).join("\n")}
     </ol>
+  </div>
+</section>
+
+<section class="pf-section" id="about">
+  <div class="shell">
+${sectionHead("About", "me")}
+    <div class="about__hero pf-about">
+      <div>
+${aboutIntro.join("\n")}
+      </div>
+      <figure class="about__photo">
+        <img src="../assets/images/about/headshot.jpg" alt="Anthony Sprackling" loading="lazy">
+      </figure>
+    </div>
+${aboutBlocks.map((b) => b.replace(/<section /, "<div ").replace("</section>", "</div>").replace(/<(\/?)h2>/g, "<$1h3>")).join("\n")}
+  </div>
+</section>
+
+<section class="pf-section pf-section--alt" id="kind-words">
+  <div class="shell">
+${sectionHead("Kind", "words")}
+    <div class="pf-words">
+${KIND_WORDS.map(([q, n, w]) => `      <figure>
+        <span aria-hidden="true">&ldquo;</span>
+        <blockquote>${esc(q)}</blockquote>
+        <figcaption><strong>${esc(n)}</strong>${esc(w)}</figcaption>
+      </figure>`).join("\n")}
+    </div>
   </div>
 </section>
 
