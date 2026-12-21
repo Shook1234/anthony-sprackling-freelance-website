@@ -157,15 +157,6 @@ const KIND_WORDS = [
   ["Anthony joined us on a contract basis to support clients primarily with programmatic and paid social, but his role also straddled complex data and technology strategy. Would work with Anthony again in a heartbeat.", "Dentsu", "Global marketing network, 67,000+ people and $1.4B+ in media spend a year"],
 ];
 
-// Word for word from the About slide in the Canva portfolio
-const ABOUT = [
-  "Hi, I’m Anthony, a Creative Strategist and Paid Social Specialist helping growth-stage brands turn insight into performance.",
-  "With over 8 years’ experience in digital marketing, I’ve worked across industries including DTC, health, fitness, wellness, sustainable fashion, and music, developing campaigns that bridge creativity, psychology, and data.",
-  "From creating creative systems and personas for functional health brands like MOJU, to supporting creative strategy for companies in categories ranging from real estate to custom paints and music tech (like Westwood Instruments), my work spans a wide mix of industries and challenges.",
-  "My expertise lies in creative strategy, paid social (Meta, TikTok, and beyond), copywriting, and CRO consulting, helping brands refine their message, connect with their audience, and scale profitably. Whether I’m turning customer reviews into actionable insights or building testable creative systems, I focus on the intersection between what people feel and what data proves.",
-  "On a personal note, I’m a runner, hiker, cyclist, art museum browser, electronic music fan, live music enthusiast, and a questionable Spanish speaker (still working on that last one).",
-];
-
 /* ---------- Helpers ---------- */
 function size(rel) {
   const out = execFileSync("sips", ["-g", "pixelWidth", "-g", "pixelHeight", path.join(OUT, rel)], { encoding: "utf8" });
@@ -272,7 +263,6 @@ ${WINS.map(([b, n, l, t]) => `      <li>
       <a href="#static-ads">Static ads ${down}</a>
       <a href="#briefs">Briefs ${down}</a>
       <a href="#my-process">My process ${down}</a>
-      <a href="#about">About ${down}</a>
       <a href="#kind-words">Kind words ${down}</a>
     </nav>
   </div>
@@ -318,19 +308,7 @@ ${PROCESS.map(([t, d], i) => `      <li><span class="pf-process__num">0${i + 1}<
   </div>
 </section>
 
-<section class="pf-section" id="about">
-  <div class="shell">
-${sectionHead("About", "me")}
-    <div class="pf-about">
-      <div>
-${ABOUT.map((t) => `        <p>${esc(t)}</p>`).join("\n")}
-      </div>
-      <img src="img/about.webp" alt="Anthony Sprackling smiling in a cycling helmet and sunglasses" ${dims("img/about.webp")} loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="pf-section pf-section--alt" id="kind-words">
+<section class="pf-section" id="kind-words">
   <div class="shell">
 ${sectionHead("Kind", "words")}
     <div class="pf-words">
