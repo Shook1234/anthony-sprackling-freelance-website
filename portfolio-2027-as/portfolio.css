@@ -11,7 +11,7 @@ html { scroll-padding-top: 1.5rem; }
 .pf-intro { max-width: 52rem; margin: 2.5rem auto 0; text-align: center; }
 .pf-intro__photo { width: 8.25rem; height: 8.25rem; margin: 0 auto 1.5rem; border-radius: 50%; object-fit: cover; border: 3px solid var(--blue-soft); }
 .pf-intro .eyebrow { color: var(--blue-soft); }
-.pf-intro h1 { margin-top: 1rem; font-size: clamp(2.75rem, 9vw, 6rem); }
+.pf-intro h1 { margin-top: 1rem; font-size: clamp(1.5rem, 8.8vw, 5.25rem); white-space: nowrap; }
 .pf-intro h1 span { color: var(--blue-soft); }
 .pf-intro__promise { max-width: 38rem; margin: 1.5rem auto 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.5; color: rgba(236, 229, 214, 0.85); }
 .pf-intro__promise em { color: var(--paper); font-size: 1.08em; }
@@ -152,4 +152,9 @@ html { scroll-padding-top: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pf-static img, .pf-jump a, .pf-filters button { transition: none; }
+}
+@media (max-width: 359px) {
+  .pf-top .brand { font-size: 1rem; }
+  .pf-top .btn { padding-inline: 0.9rem; }
+  .pf-top .btn .arrow { display: none; }
 }
