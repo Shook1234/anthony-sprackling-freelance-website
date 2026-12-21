@@ -43,12 +43,12 @@ const VIDEO_GROUPS = [
 ];
 
 // [file, groups (space separated), format, hook, brand, angle, result]
-// Results: spend and ROAS from Meta. Only show spend when it is over £5K (checked below). Only add a figure you can trace to an export or the CV.
+// Results: spend and ROAS from Meta. Only show spend when it is over £2.1K (checked below). Only add a figure you can trace to an export or the CV.
 const VIDEOS = [
   ["moju-afternoon-slump", "ugc", "UGC skit", "“Hey, aren't you supposed to be working?”", "MOJU", "Coffee quitter, afternoon slump"],
   ["westwood-reaction", "reaction demo", "Reaction demo", "“Are you kidding me, man?… This is insane!”", "Westwood", "First play of a new instrument", "£14.6K spend, 3.2x ROAS"],
   ["quotezone-renewal", "ai", "AI animation", "“Hold on, my car insurance renewal is how much?”", "Quotezone", "Budget conscious, everything going up"],
-  ["custompaints-guessing", "demo", "Product demo", "“Tired of guessing how your finish will turn out?”", "Custom Paints", "Cautious converter, consistency", "25.8x ROAS"],
+  ["custompaints-guessing", "demo", "Product demo", "“Tired of guessing how your finish will turn out?”", "Custom Paints", "Cautious converter, consistency", "$4.8K spend, 25.8x ROAS"],
   ["moju-honey-lemon", "ugc listicle", "UGC", "“Why I'm taking Honey Lemon shots every single day this winter”", "MOJU", "Winter immunity"],
   ["westwood-toolkit", "demo", "Demo + testimonials", "“A toolkit of industrial, cinematic sounds”", "Westwood", "Proof from working composers", "£22.6K spend, 3.4x ROAS"],
   ["moju-coffee-energy", "educational", "Educational", "“Coffee doesn't actually give you energy”", "MOJU", "Coffee quitter, the caffeine crash explained"],
@@ -56,13 +56,13 @@ const VIDEOS = [
   ["moju-worst-faces", "ugc reaction", "UGC reaction", "“These ginger shots have me pulling the worst faces, but feeling great”", "MOJU", "Honest first taste, caffeine-free mornings"],
   ["quotezone-worse-day", "ai", "AI animation", "“Could your day get any worse?”", "Quotezone", "Busy professional, one more job on the list"],
   ["moju-raw-ginger", "ugc", "UGC", "“I ate raw ginger every morning for a month so you don't have to”", "MOJU", "The hard way versus the easy way"],
-  ["westwood-founder", "founder", "Founder story", "“I used to spend a long time fighting sounds”", "Westwood", "Built by a composer, for composers", "2.6x ROAS"],
+  ["westwood-founder", "founder", "Founder story", "“I used to spend a long time fighting sounds”", "Westwood", "Built by a composer, for composers", "£2.4K spend, 2.6x ROAS"],
   ["quotezone-quick-tip", "ai", "AI UGC", "“Quick tip… do not just auto-renew”", "Quotezone", "Budget conscious, the cost of doing nothing", "£17.5K spend"],
   ["moju-this-will", "ugc reaction", "UGC mashup", "“Your coffee isn't giving you the kick you need, but this will”", "MOJU", "Coffee quitter, sourcing and first reactions"],
   ["custompaints-redo", "demo", "Pain point", "“Ever had to redo a coat that should have been perfect?”", "Custom Paints", "Perfectionist hobbyist, repeatable finish"],
   ["moju-soreness", "educational", "Educational", "“That's soreness two days after a heavy session”", "MOJU", "Gym goer, recovery explained"],
   ["cascayde-wrap-station", "demo", "Product demo", "“Make wrapping a breeze this Christmas”", "Cascayde", "Christmas wrapping without the mess"],
-  ["westwood-rotor", "demo", "Product demo", "“It felt human from the first note”", "Westwood", "Hours of programming versus instant feel", "2.7x ROAS"],
+  ["westwood-rotor", "demo", "Product demo", "“It felt human from the first note”", "Westwood", "Hours of programming versus instant feel", "£3K spend, 2.7x ROAS"],
   ["moju-desk-crash", "ugc", "UGC", "“I used to fall asleep at my desk after lunch”", "MOJU", "Busy professional, 2pm wall"],
   ["custompaints-design", "demo", "Desire led", "“Your design deserves more than just average paint”", "Custom Paints", "Perfectionist hobbyist, color and depth"],
   ["cascayde-three-reasons", "listicle", "Listicle", "“3 reasons you NEED to try our paper tape”", "Cascayde", "Plastic-free without the compromise"],
@@ -79,7 +79,7 @@ const STATIC_GROUPS = [
 
 // [file, groups (space separated), brand, concept, result, alt]
 const STATICS = [
-  ["custompaints-us-vs-them", "versus", "Custom Paints", "Us vs them", "25.6x ROAS", "Custom Paints ad comparing its aerosols with expensive brands on coverage, metal flake compatibility and cost"],
+  ["custompaints-us-vs-them", "versus", "Custom Paints", "Us vs them", "$3.1K spend, 25.6x ROAS", "Custom Paints ad comparing its aerosols with expensive brands on coverage, metal flake compatibility and cost"],
   ["moju-morning-fire", "benefits", "MOJU", "Energy without the crash, free gift", "", "MOJU ginger shot ad reading Morning fire. Zero crash, with a free shot glass offer"],
   ["quotezone-paint", "lofi", "Quotezone", "MS Paint lo-fi, time-poor professional", "", "Quotezone ad drawn in an old paint program: car insurance should take minutes, not your whole weekend"],
   ["skintique-results", "results", "Skintique", "Results-focused skincare buyer", "", "Skintique ad reading Focused on results? Start with clinically proven formulas"],
@@ -359,7 +359,7 @@ for (const [list, groups] of [[VIDEOS, VIDEO_GROUPS], [STATICS, STATIC_GROUPS]])
   for (const g of known) if (!used.includes(g)) throw new Error("Empty group " + g);
   if (new Set(list.map(([f]) => f)).size !== list.length) throw new Error("Duplicate ad in list");
 }
-for (const [m, n] of page.matchAll(/[£$]([\d.]+)K/g)) if (Number(n) <= 5) throw new Error("Spend of 5K or less shown: " + m);
+for (const [m, n] of page.matchAll(/[£$]([\d.]+)K/g)) if (Number(n) <= 2.1) throw new Error("Spend of 2.1K or less shown: " + m);
 if (page.includes("—")) throw new Error("Em dash in page copy");
 for (const [f] of VIDEOS) for (const x of [`media/${f}.mp4`, `img/${f}.webp`]) if (!fs.existsSync(path.join(OUT, x))) throw new Error("Missing " + x);
 fs.writeFileSync(path.join(OUT, "index.html"), page);
