@@ -157,11 +157,14 @@ const KIND_WORDS = [
   ["Anthony joined us on a contract basis to support clients primarily with programmatic and paid social, but his role also straddled complex data and technology strategy. Would work with Anthony again in a heartbeat.", "Dentsu", "Global marketing network, 67,000+ people and $1.4B+ in media spend a year"],
 ];
 
-// The About section is lifted from about.html, so edit it there and run this again
-const aboutPage = fs.readFileSync(path.join(__dirname, "..", "about.html"), "utf8");
-const aboutIntro = aboutPage.match(/<p class="about__intro[\s\S]*?<\/p>/g) || [];
-const aboutBlocks = aboutPage.match(/<section class="about-block">[\s\S]*?<\/section>/g) || [];
-if (aboutIntro.length !== 2 || aboutBlocks.length !== 3) throw new Error("about.html has changed shape, check the About section");
+// Word for word from the About slide in the Canva portfolio
+const ABOUT = [
+  "Hi, I’m Anthony, a Creative Strategist and Paid Social Specialist helping growth-stage brands turn insight into performance.",
+  "With over 8 years’ experience in digital marketing, I’ve worked across industries including DTC, health, fitness, wellness, sustainable fashion, and music, developing campaigns that bridge creativity, psychology, and data.",
+  "From creating creative systems and personas for functional health brands like MOJU, to supporting creative strategy for companies in categories ranging from real estate to custom paints and music tech (like Westwood Instruments), my work spans a wide mix of industries and challenges.",
+  "My expertise lies in creative strategy, paid social (Meta, TikTok, and beyond), copywriting, and CRO consulting, helping brands refine their message, connect with their audience, and scale profitably. Whether I’m turning customer reviews into actionable insights or building testable creative systems, I focus on the intersection between what people feel and what data proves.",
+  "On a personal note, I’m a runner, hiker, cyclist, art museum browser, electronic music fan, live music enthusiast, and a questionable Spanish speaker (still working on that last one).",
+];
 
 /* ---------- Helpers ---------- */
 function size(rel) {
@@ -318,15 +321,12 @@ ${PROCESS.map(([t, d], i) => `      <li><span class="pf-process__num">0${i + 1}<
 <section class="pf-section" id="about">
   <div class="shell">
 ${sectionHead("About", "me")}
-    <div class="about__hero pf-about">
+    <div class="pf-about">
       <div>
-${aboutIntro.join("\n")}
+${ABOUT.map((t) => `        <p>${esc(t)}</p>`).join("\n")}
       </div>
-      <figure class="about__photo">
-        <img src="../assets/images/about/headshot.jpg" alt="Anthony Sprackling" loading="lazy">
-      </figure>
+      <img src="img/about.webp" alt="Anthony Sprackling smiling in a cycling helmet and sunglasses" ${dims("img/about.webp")} loading="lazy">
     </div>
-${aboutBlocks.map((b) => b.replace(/<section /, "<div ").replace("</section>", "</div>").replace(/<(\/?)h2>/g, "<$1h3>")).join("\n")}
   </div>
 </section>
 
