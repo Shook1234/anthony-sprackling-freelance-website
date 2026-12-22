@@ -11,7 +11,7 @@ const { SITE, LINKS, esc, head } = require("./site.js");
 
 const SLUG = "portfolio-2027-as";
 const OUT = path.join(__dirname, "..", SLUG);
-const V = 2; // bump when portfolio.css or portfolio.js changes
+const V = 3; // bump when portfolio.css or portfolio.js changes
 const CALL = "https://calendly.com/anthonysprackling/anthony-30-minute-call";
 const EMAIL = "anthonysprackling@hotmail.com";
 
@@ -318,6 +318,7 @@ ${KIND_WORDS.map(([q, n, w]) => `      <figure>
         <figcaption><strong>${esc(n)}</strong>${esc(w)}</figcaption>
       </figure>`).join("\n")}
     </div>
+    <p class="pf-substack"><a href="${LINKS.substack}" target="_blank" rel="noopener noreferrer">Ad breakdowns <span aria-hidden="true">&#8599;</span><span class="sr-only"> (my Substack, opens in a new tab)</span></a></p>
   </div>
 </section>
 
@@ -330,7 +331,6 @@ ${KIND_WORDS.map(([q, n, w]) => `      <figure>
       </svg>
       <p class="eyebrow book__eyebrow">Let's talk</p>
       <h2 class="display book__title">Want ads like these for <span class="text-blue">your brand?</span></h2>
-      <p class="pf-substack"><a href="${LINKS.substack}" target="_blank" rel="noopener noreferrer">Ad breakdowns <span aria-hidden="true">&#8599;</span><span class="sr-only"> (my Substack, opens in a new tab)</span></a></p>
       <p class="book__close">Book a free 30-minute call. We'll walk through your current Meta setup and I'll show you where I think you can make improvements.</p>
       <p class="pf-cta">
         <a class="btn btn--primary" href="${CALL}" target="_blank" rel="noopener noreferrer">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a>
