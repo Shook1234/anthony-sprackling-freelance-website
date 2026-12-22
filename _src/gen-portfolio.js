@@ -331,7 +331,7 @@ ${KIND_WORDS.map(([q, n, w]) => `      <figure>
       </span>
       <span class="pf-spark__body">
         <span class="pf-spark__title">Winning ad breakdowns<span class="sr-only"> (my Substack, opens in a new tab)</span></span>
-        <span class="pf-spark__text">Breakdown of winning ads on Meta.</span>
+        <span class="pf-spark__text">Breakdowns of winning ads on Meta, why they work, and how you can apply them to your brand.</span>
       </span>
     </a>
   </div>
