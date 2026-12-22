@@ -11,7 +11,7 @@ const { SITE, LINKS, esc, head } = require("./site.js");
 
 const SLUG = "portfolio-2027-as";
 const OUT = path.join(__dirname, "..", SLUG);
-const V = 6; // bump when portfolio.css or portfolio.js changes
+const V = 7; // bump when portfolio.css or portfolio.js changes
 const CALL = "https://calendly.com/anthonysprackling/anthony-30-minute-call";
 const EMAIL = "anthonysprackling@hotmail.com";
 
@@ -23,17 +23,27 @@ const STATS = [
   ["1,000s", "of creatives briefed"],
 ];
 
+// [logo file, name, website]
 const BRANDS = [
-  ["moju", "MOJU"], ["myota", "Myota"], ["westwood", "Westwood Instruments"], ["quotezone", "Quotezone"],
-  ["skintique", "Skintique"], ["heineken", "Heineken"], ["diageo", "Diageo"], ["footlocker", "Foot Locker"],
-  ["oculus", "Oculus"], ["superdrug", "Superdrug"], ["o2", "Virgin Media O2"], ["ajbell", "AJ Bell"],
+  ["moju", "MOJU", "https://mojudrinks.com/"],
+  ["myota", "Myota", "https://myotahealth.com/"],
+  ["westwood", "Westwood Instruments", "https://www.westwoodinstruments.com/"],
+  ["quotezone", "Quotezone", "https://www.quotezone.co.uk/"],
+  ["skintique", "Skintique", "https://skintique.co.uk/"],
+  ["heineken", "Heineken", "https://www.heineken.com/"],
+  ["diageo", "Diageo", "https://www.diageo.com/"],
+  ["footlocker", "Foot Locker", "https://www.footlocker.co.uk/"],
+  ["oculus", "Oculus", "https://www.meta.com/quest/"],
+  ["superdrug", "Superdrug", "https://www.superdrug.com/"],
+  ["o2", "Virgin Media O2", "https://www.virginmediao2.co.uk/"],
+  ["ajbell", "AJ Bell", "https://www.ajbell.co.uk/"],
 ];
 
 const WINS = [
   ["MOJU", "+30%", "ROAS in 3 months", "Purchases up 133% and CPA down 25%. My ads made up 80% of the account's top 10 spenders."],
   ["Westwood", "75%", "above Black Friday ROAS target", "Sales up 26% year on year, on a lower spend."],
   ["Cascayde", "5x", "daily spend in Q4", "Scaled at a 39% higher ROAS, using personas built from real customer reviews."],
-  ["Custom Paints", "58x", "ROAS for the brand", "Review mining found buyers the brand had never targeted."],
+  ["Custom Paints", "+44%", "ROAS from new audiences", "CPA down 16% and average order value up 22%. Review mining found buyers the brand had never targeted."],
 ];
 
 // Filter buttons above the videos: [group, label]
@@ -49,13 +59,13 @@ const VIDEOS = [
   ["westwood-reaction", "reaction demo", "Reaction demo", "“Are you kidding me, man?… This is insane!”", "Westwood", "First play of a new instrument", "£14.6K spend, 3.2x ROAS"],
   ["quotezone-renewal", "ai", "AI animation", "“Hold on, my car insurance renewal is how much?”", "Quotezone", "Budget conscious, everything going up"],
   ["custompaints-guessing", "demo", "Product demo", "“Tired of guessing how your finish will turn out?”", "Custom Paints", "Cautious converter, consistency", "$4.8K spend, 25.8x ROAS"],
-  ["moju-honey-lemon", "ugc listicle", "UGC", "“Why I'm taking Honey Lemon shots every single day this winter”", "MOJU", "Winter immunity"],
+  ["moju-raw-ginger", "ugc", "UGC", "“I ate raw ginger every morning for a month so you don't have to”", "MOJU", "The hard way versus the easy way"],
   ["westwood-toolkit", "demo", "Demo + testimonials", "“A toolkit of industrial, cinematic sounds”", "Westwood", "Proof from working composers", "£22.6K spend, 3.4x ROAS"],
   ["moju-coffee-energy", "educational", "Educational", "“Coffee doesn't actually give you energy”", "MOJU", "Coffee quitter, the caffeine crash explained"],
   ["quotezone-man-cat", "ai", "AI UGC", "“Before you renew your car insurance…”", "Quotezone", "Convenience searcher", "£13.7K spend"],
   ["moju-worst-faces", "ugc reaction", "UGC reaction", "“These ginger shots have me pulling the worst faces, but feeling great”", "MOJU", "Honest first taste, caffeine-free mornings"],
   ["quotezone-worse-day", "ai", "AI animation", "“Could your day get any worse?”", "Quotezone", "Busy professional, one more job on the list"],
-  ["moju-raw-ginger", "ugc", "UGC", "“I ate raw ginger every morning for a month so you don't have to”", "MOJU", "The hard way versus the easy way"],
+  ["moju-honey-lemon", "ugc listicle", "UGC", "“Why I'm taking Honey Lemon shots every single day this winter”", "MOJU", "Winter immunity"],
   ["westwood-founder", "founder", "Founder story", "“I used to spend a long time fighting sounds”", "Westwood", "Built by a composer, for composers", "£2.4K spend, 2.6x ROAS"],
   ["quotezone-quick-tip", "ai", "AI UGC", "“Quick tip… do not just auto-renew”", "Quotezone", "Budget conscious, the cost of doing nothing", "£17.5K spend"],
   ["moju-this-will", "ugc reaction", "UGC mashup", "“Your coffee isn't giving you the kick you need, but this will”", "MOJU", "Coffee quitter, sourcing and first reactions"],
@@ -245,7 +255,7 @@ ${STATS.map(([n, l]) => `      <li><strong>${n}</strong><span>${l}</span></li>`)
 
     <h2 class="eyebrow pf-label">Some of the brands I've worked with</h2>
     <ul class="pf-brands">
-${BRANDS.map(([f, n]) => `      <li>${f ? `<img src="logos/${f}.webp" alt="${esc(n)}" ${dims(`logos/${f}.webp`)}>` : `<span>${esc(n)}</span>`}</li>`).join("\n")}
+${BRANDS.map(([f, n, url]) => `      <li><a href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)} website (opens in a new tab)"><img src="logos/${f}.webp" alt="" ${dims(`logos/${f}.webp`)}></a></li>`).join("\n")}
     </ul>
 
     <h2 class="eyebrow pf-label">A few of the wins</h2>

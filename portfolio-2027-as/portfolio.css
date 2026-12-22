@@ -24,9 +24,9 @@ html { scroll-padding-top: 1.5rem; }
 
 .pf-label { margin: 3rem 0 1.25rem; text-align: center; color: rgba(236, 229, 214, 0.72); }
 .pf-brands { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.625rem; }
-.pf-brands li { display: grid; place-items: center; height: 4.75rem; padding: 0.75rem 1rem; border-radius: 0.875rem; background: var(--card); color: var(--navy); }
+.pf-brands a { display: grid; place-items: center; height: 4.75rem; padding: 0.75rem 1rem; border-radius: 0.875rem; background: var(--card); transition: transform 0.3s var(--ease); }
+.pf-brands a:hover { transform: translateY(-3px); }
 .pf-brands img { width: auto; height: auto; max-width: min(100%, 8rem); max-height: 2.4rem; object-fit: contain; }
-.pf-brands span { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1.15; text-align: center; }
 
 .pf-wins { display: grid; gap: 0.75rem; }
 .pf-wins li { padding: 1.5rem; border: 1px solid rgba(139, 163, 255, 0.28); border-radius: 1.125rem; background: var(--navy-2); }
@@ -153,7 +153,7 @@ html { scroll-padding-top: 1.5rem; }
   .pf-stats { grid-template-columns: repeat(4, 1fr); }
   .pf-stats li + li { border-left: 1px solid rgba(236, 229, 214, 0.18); }
   .pf-brands { grid-template-columns: repeat(6, 1fr); }
-  .pf-brands li { padding-inline: 0.75rem; }
+  .pf-brands a { padding-inline: 0.75rem; }
   .pf-wins { grid-template-columns: repeat(4, 1fr); }
   .pf-jump .eyebrow { width: auto; margin: 0 0.75rem 0 0; }
   .pf-videos { grid-template-columns: repeat(3, 1fr); gap: 3rem 1.75rem; }
@@ -164,7 +164,7 @@ html { scroll-padding-top: 1.5rem; }
 @media (max-width: 639px) {
   .pf-top .brand { font-size: 1.1rem; }
   .pf-brands { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-  .pf-brands li { height: 4rem; padding: 0.5rem 0.625rem; }
+  .pf-brands a { height: 4rem; padding: 0.5rem 0.625rem; }
   .pf-brands img { max-height: 1.9rem; }
   .pf-videos.is-short .pf-video:nth-child(n + 6) { display: none; }
   .pf-box { padding: 0.75rem; }
@@ -174,7 +174,7 @@ html { scroll-padding-top: 1.5rem; }
   .pf-box__nav[data-step="1"] { right: calc(50% - 3.25rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pf-static img, .pf-jump a, .pf-filters button, .pf-spark__card { transition: none; }
+  .pf-static img, .pf-brands a, .pf-jump a, .pf-filters button, .pf-spark__card { transition: none; }
 }
 @media (max-width: 359px) {
   .pf-top .brand { font-size: 1rem; }
