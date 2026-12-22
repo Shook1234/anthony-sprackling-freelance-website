@@ -11,7 +11,7 @@ const { SITE, LINKS, esc, head } = require("./site.js");
 
 const SLUG = "portfolio-2027-as";
 const OUT = path.join(__dirname, "..", SLUG);
-const V = 3; // bump when portfolio.css or portfolio.js changes
+const V = 4; // bump when portfolio.css or portfolio.js changes
 const CALL = "https://calendly.com/anthonysprackling/anthony-30-minute-call";
 const EMAIL = "anthonysprackling@hotmail.com";
 
@@ -318,7 +318,20 @@ ${KIND_WORDS.map(([q, n, w]) => `      <figure>
         <figcaption><strong>${esc(n)}</strong>${esc(w)}</figcaption>
       </figure>`).join("\n")}
     </div>
-    <p class="pf-substack"><a href="${LINKS.substack}" target="_blank" rel="noopener noreferrer">Ad breakdowns <span aria-hidden="true">&#8599;</span><span class="sr-only"> (my Substack, opens in a new tab)</span></a></p>
+  </div>
+</section>
+
+<section class="pf-spark" aria-label="Newsletter">
+  <div class="shell">
+    <a class="pf-spark__card" href="${LINKS.substack}" target="_blank" rel="noopener noreferrer">
+      <img src="img/spark.webp" alt="Spark newsletter cover: a woman hugging a golden retriever" ${dims("img/spark.webp")} loading="lazy">
+      <span class="pf-spark__body">
+        <span class="eyebrow text-blue">Spark newsletter</span>
+        <span class="pf-spark__title">Winning ad breakdowns</span>
+        <span class="pf-spark__text">Monthly newsletter breaking down winning ads and what gives them their spark.</span>
+        <span class="pf-spark__link">Read on Substack <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></span>
+      </span>
+    </a>
   </div>
 </section>
 
