@@ -11,7 +11,7 @@ const { SITE, LINKS, esc, head } = require("./site.js");
 
 const SLUG = "portfolio-2027-as";
 const OUT = path.join(__dirname, "..", SLUG);
-const V = 4; // bump when portfolio.css or portfolio.js changes
+const V = 5; // bump when portfolio.css or portfolio.js changes
 const CALL = "https://calendly.com/anthonysprackling/anthony-30-minute-call";
 const EMAIL = "anthonysprackling@hotmail.com";
 
@@ -326,10 +326,8 @@ ${KIND_WORDS.map(([q, n, w]) => `      <figure>
     <a class="pf-spark__card" href="${LINKS.substack}" target="_blank" rel="noopener noreferrer">
       <img src="img/spark.webp" alt="Spark newsletter cover: a woman hugging a golden retriever" ${dims("img/spark.webp")} loading="lazy">
       <span class="pf-spark__body">
-        <span class="eyebrow text-blue">Spark newsletter</span>
-        <span class="pf-spark__title">Winning ad breakdowns</span>
-        <span class="pf-spark__text">Monthly newsletter breaking down winning ads and what gives them their spark.</span>
-        <span class="pf-spark__link">Read on Substack <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></span>
+        <span class="pf-spark__title">Winning ad <span class="pf-spark__end">breakdowns <span class="pf-spark__arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span><span class="sr-only"> (my Substack, opens in a new tab)</span></span>
+        <span class="pf-spark__text">Breakdown of winning ads on Meta.</span>
       </span>
     </a>
   </div>
