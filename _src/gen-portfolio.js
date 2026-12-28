@@ -388,7 +388,7 @@ ${KIND_WORDS.map(([q, n, w]) => `      <figure>
   </div>
 </footer>
 
-<a class="pf-float" href="${CALL}" target="_blank" rel="noopener noreferrer">Book Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
+<a class="pf-float" href="${CALL}" target="_blank" rel="noopener noreferrer">Book a call <span class="arrow" aria-hidden="true">&rarr;</span></a>
 
 <dialog class="pf-box" aria-label="Static ad, full size">
   <button type="button" class="pf-box__close" aria-label="Close">&times;</button>

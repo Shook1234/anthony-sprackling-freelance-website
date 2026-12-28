@@ -95,7 +95,7 @@
     });
   }
 
-  /* Floating Book Call button: on after the first screen, off once the closing panel's own button is there */
+  /* Floating Book a call button: on after the first screen, off once the closing panel's own button is there */
   var float = document.querySelector(".pf-float");
   var closing = document.querySelector("#lets-talk");
   if (float && closing) {
