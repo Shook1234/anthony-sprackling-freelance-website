@@ -1,6 +1,112 @@
-/* Unlisted portfolio page: one video at a time, "show all", style filters, and the static ad viewer. */
+/* Unlisted portfolio page: motion, one video at a time, "show all", style filters, and the static ad viewer. */
 (function () {
   "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canAnimate = !reduceMotion && "IntersectionObserver" in window;
+
+  /* Hero line: a new word every 2.4s */
+  var words = document.querySelectorAll(".pf-rot b");
+  if (!reduceMotion && words.length > 1) {
+    var word = 0;
+    setInterval(function () {
+      words[word].classList.remove("is-on");
+      word = (word + 1) % words.length;
+      setTimeout(function () {
+        words[word].classList.add("is-on");
+      }, 290);
+    }, 2400);
+  }
+
+  /* Numbers count up from zero the first time they come into view */
+  function countUp(el) {
+    var parts = el.textContent.match(/^(\D*)([\d,]+)(.*)$/);
+    if (!parts) return null;
+    var end = Number(parts[2].replace(/,/g, ""));
+    var final = el.textContent;
+    var holder = document.createElement("span");
+    var live = document.createElement("span");
+    holder.className = "pf-count";
+    holder.appendChild(document.createElement("span")).textContent = final;
+    holder.appendChild(live).setAttribute("aria-hidden", "true");
+    function put(value) {
+      live.textContent = parts[1] + value.toLocaleString("en-GB") + parts[3];
+    }
+    put(0);
+    el.textContent = "";
+    el.appendChild(holder);
+    return function (delay) {
+      var start = null;
+      function frame(now) {
+        if (start === null) start = now + delay;
+        var t = Math.min(1, Math.max(0, (now - start) / 1000));
+        if (t >= 1) {
+          el.textContent = final;
+          return;
+        }
+        put(Math.round(end * (1 - Math.pow(1 - t, 3))));
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    };
+  }
+  if (canAnimate) {
+    document.querySelectorAll(".pf-stats, .pf-wins").forEach(function (list) {
+      Array.prototype.forEach.call(list.children, function (item, i) {
+        var number = item.querySelector("[data-count]");
+        var run = number && countUp(number);
+        if (!run) return;
+        var io = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+          io.disconnect();
+          run(120 + (i % 4) * 90);
+        }, { threshold: 1, rootMargin: "0px 0px -8% 0px" });
+        io.observe(number);
+      });
+    });
+  }
+
+  /* Everything below the first screen fades up as it scrolls into view */
+  if (canAnimate) {
+    var reveal = new IntersectionObserver(function (entries) {
+      entries.filter(function (entry) {
+        return entry.isIntersecting;
+      }).sort(function (a, b) {
+        return a.boundingClientRect.left - b.boundingClientRect.left;
+      }).forEach(function (entry, i) {
+        var el = entry.target;
+        var delay = Math.min(i, 5) * 0.09;
+        reveal.unobserve(el);
+        el.style.setProperty("--d", delay + "s");
+        el.classList.add("is-in");
+        /* Then hand the element back to its own hover styles */
+        setTimeout(function () {
+          el.classList.remove("pf-rv", "is-in");
+          el.style.removeProperty("--d");
+        }, delay * 1000 + 750);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(
+      ".pf-stats li, .pf-label, .pf-brands li, .pf-wins li, .pf-jump, .pf-filters, .pf-video, .pf-more, .pf-static, .pf-brief, .pf-process li, .pf-words figure, .pf-spark__card, .footer__inner"
+    ).forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+      el.classList.add("pf-rv");
+      reveal.observe(el);
+    });
+  }
+
+  /* Floating Book Call button: on after the first screen, off once the closing panel's own button is there */
+  var float = document.querySelector(".pf-float");
+  var closing = document.querySelector("#lets-talk");
+  if (float && closing) {
+    var updateFloat = function () {
+      var past = window.scrollY > Math.max(320, window.innerHeight * 0.8);
+      float.classList.toggle("is-on", past && closing.getBoundingClientRect().top > window.innerHeight * 0.75);
+    };
+    window.addEventListener("scroll", updateFloat, { passive: true });
+    window.addEventListener("resize", updateFloat);
+    updateFloat();
+  }
 
   /* Playing one video pauses the rest */
   var videos = Array.prototype.slice.call(document.querySelectorAll(".pf-video video"));

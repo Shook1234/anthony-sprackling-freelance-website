@@ -14,13 +14,18 @@ html { scroll-padding-top: 1.5rem; }
 .pf-intro h1 { margin-top: 1rem; font-size: clamp(1.5rem, 8.8vw, 5.25rem); white-space: nowrap; }
 .pf-intro h1 span { color: var(--blue-soft); }
 .pf-intro__promise { max-width: 38rem; margin: 1.5rem auto 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.5; color: rgba(236, 229, 214, 0.85); }
-.pf-intro__promise em { color: var(--paper); font-size: 1.08em; }
+.pf-drive { display: block; }
+/* The changing words are stacked in one cell, so the line never shifts */
+.pf-rot { display: inline-grid; text-align: left; }
+.pf-rot b { grid-area: 1 / 1; font-weight: 600; color: var(--blue-soft); white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity 0.28s ease, transform 0.28s ease; }
+.pf-rot b.is-on { opacity: 1; transform: none; }
+.pf-rot-all { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .pf-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem 0; margin-top: 3rem; padding-block: 2rem; border-block: 1px solid rgba(236, 229, 214, 0.18); text-align: center; }
 .pf-stats li { padding-inline: 0.75rem; }
 .pf-stats li:nth-child(even) { border-left: 1px solid rgba(236, 229, 214, 0.18); }
 .pf-stats strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.1; }
-.pf-stats span { display: block; margin-top: 0.4rem; font-size: 0.9rem; color: rgba(236, 229, 214, 0.72); }
+.pf-stats li > span { display: block; margin-top: 0.4rem; font-size: 0.9rem; color: rgba(236, 229, 214, 0.72); }
 
 .pf-label { margin: 3rem 0 1.25rem; text-align: center; color: rgba(236, 229, 214, 0.72); }
 .pf-brands { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.625rem; }
@@ -41,6 +46,20 @@ html { scroll-padding-top: 1.5rem; }
 .pf-jump a:hover { transform: translateY(-2px); }
 .pf-jump__arrow { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--blue); color: #fff; }
 .pf-hero :focus-visible { outline-color: var(--blue-soft); }
+
+/* ---------- Motion (classes are added by portfolio.js, so nothing is hidden without it) ---------- */
+.pf-rv { opacity: 0; translate: 0 28px; }
+.pf-rv.is-in { opacity: 1; translate: none; transition: opacity 0.6s ease var(--d, 0s), translate 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s); }
+/* The finished number holds the space while the running one counts on top of it */
+.pf-count { display: inline-grid; font-variant-numeric: tabular-nums; }
+.pf-count > * { grid-area: 1 / 1; }
+.pf-count > :first-child { opacity: 0; }
+
+.pf-float { position: fixed; z-index: 40; left: 50%; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.95rem 1.5rem; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 600; line-height: 1; white-space: nowrap; box-shadow: 0 14px 34px -12px rgba(15, 30, 70, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.14); opacity: 0; visibility: hidden; transform: translate(-50%, 16px); transition: opacity 0.28s ease, transform 0.28s ease, visibility 0s 0.28s, background-color 0.15s; }
+.pf-float.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+.pf-float:hover { background: var(--navy); }
+.pf-float .arrow { transition: transform 0.3s var(--ease); }
+.pf-float:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Sections ---------- */
 .pf-section { padding-block: 4.5rem; }
@@ -89,7 +108,11 @@ html { scroll-padding-top: 1.5rem; }
 
 /* ---------- Briefs ---------- */
 .pf-briefs { display: grid; gap: 1.25rem; }
-.pf-brief { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--card); }
+.pf-brief { position: relative; display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--card); transition: scale 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.pf-brief:focus-within { scale: 1.025; box-shadow: 0 22px 44px -24px rgba(15, 30, 70, 0.45); }
+@media (hover: hover) {
+  .pf-brief:hover { scale: 1.025; box-shadow: 0 22px 44px -24px rgba(15, 30, 70, 0.45); }
+}
 .pf-brief__sheet { padding: 1.5rem; background: var(--navy); color: var(--paper); }
 .pf-brief__hook { margin: 1.25rem 0 1.5rem; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.3rem; line-height: 1.35; }
 .pf-brief__sheet i { display: block; height: 0.4rem; margin-top: 0.6rem; border-radius: 1rem; background: rgba(236, 229, 214, 0.16); }
@@ -102,6 +125,7 @@ html { scroll-padding-top: 1.5rem; }
 .pf-brief dt { font-weight: 600; color: var(--navy); }
 .pf-brief dd { margin: 0.15rem 0 0.85rem; color: var(--muted); }
 .pf-brief a { width: fit-content; margin-top: auto; padding-bottom: 0.15rem; border-bottom: 1.5px solid var(--blue); font-weight: 600; color: var(--blue); }
+.pf-brief a::after { content: ""; position: absolute; inset: 0; } /* the whole card opens the brief */
 
 /* ---------- Process ---------- */
 .pf-process { display: grid; gap: 1rem; }
@@ -174,7 +198,13 @@ html { scroll-padding-top: 1.5rem; }
   .pf-box__nav[data-step="1"] { right: calc(50% - 3.25rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pf-static img, .pf-brands a, .pf-jump a, .pf-filters button, .pf-spark__card { transition: none; }
+  .pf-static img, .pf-brands a, .pf-jump a, .pf-filters button, .pf-spark__card, .pf-brief, .pf-float { transition: none; }
+  .pf-rot { display: none; }
+  .pf-rot-all { position: static; clip-path: none; white-space: normal; font-weight: 600; color: var(--blue-soft); }
+}
+@media print {
+  .pf-rv { opacity: 1; translate: none; }
+  .pf-float { display: none; }
 }
 @media (max-width: 359px) {
   .pf-top .brand { font-size: 1rem; }

@@ -11,7 +11,7 @@ const { SITE, LINKS, esc, head } = require("./site.js");
 
 const SLUG = "portfolio-2027-as";
 const OUT = path.join(__dirname, "..", SLUG);
-const V = 7; // bump when portfolio.css or portfolio.js changes
+const V = 8; // bump when portfolio.css or portfolio.js changes
 const CALL = "https://calendly.com/anthonysprackling/anthony-30-minute-call";
 const EMAIL = "anthonysprackling@hotmail.com";
 
@@ -22,6 +22,9 @@ const STATS = [
   ["8 years", "in performance marketing"],
   ["1,000s", "of creatives briefed"],
 ];
+
+// The hero line ends on one of these at a time: "...with ads that drive ____"
+const DRIVES = ["lower CPA", "higher ROAS", "more leads", "more sales"];
 
 // [logo file, name, website]
 const BRANDS = [
@@ -246,11 +249,11 @@ const page = head({
       <img class="pf-intro__photo" src="../assets/images/about/headshot.jpg" alt="Anthony Sprackling" width="132" height="132">
       <p class="eyebrow">Creative strategist for Meta ads</p>
       <h1 class="display">Anthony <span>Sprackling</span></h1>
-      <p class="pf-intro__promise">I help DTC brands scale on Meta with ads built on <em class="accent-serif">why their customers actually buy.</em></p>
+      <p class="pf-intro__promise">I help DTC brands scale on Meta <span class="pf-drive">with ads that drive <span class="pf-rot" aria-hidden="true">${DRIVES.map((d, i) => `<b${i ? "" : ' class="is-on"'}>${d}</b>`).join("")}</span><span class="pf-rot-all">${DRIVES.slice(0, -1).join(", ")} and ${DRIVES[DRIVES.length - 1]}</span></span></p>
     </div>
 
     <ul class="pf-stats">
-${STATS.map(([n, l]) => `      <li><strong>${n}</strong><span>${l}</span></li>`).join("\n")}
+${STATS.map(([n, l]) => `      <li><strong data-count>${n}</strong><span>${l}</span></li>`).join("\n")}
     </ul>
 
     <h2 class="eyebrow pf-label">Some of the brands I've worked with</h2>
@@ -262,7 +265,7 @@ ${BRANDS.map(([f, n, url]) => `      <li><a href="${url}" target="_blank" rel="n
     <ul class="pf-wins">
 ${WINS.map(([b, n, l, t]) => `      <li>
         <p class="eyebrow">${esc(b)}</p>
-        <p class="pf-wins__num"><strong>${n}</strong> ${esc(l)}</p>
+        <p class="pf-wins__num"><strong data-count>${n}</strong> ${esc(l)}</p>
         <p>${esc(t)}</p>
       </li>`).join("\n")}
     </ul>
@@ -271,7 +274,7 @@ ${WINS.map(([b, n, l, t]) => `      <li>
       <span class="eyebrow">Jump to</span>
       <a href="#video-ads">Video ads ${down}</a>
       <a href="#static-ads">Static ads ${down}</a>
-      <a href="#briefs">Briefs ${down}</a>
+      <a href="#briefs">My briefs ${down}</a>
       <a href="#my-process">My process ${down}</a>
       <a href="#kind-words">Kind words ${down}</a>
     </nav>
@@ -302,7 +305,7 @@ ${STATICS.map(still).join("\n")}
 
 <section class="pf-section" id="briefs">
   <div class="shell">
-${sectionHead("The", "briefs", "The thinking behind the ads. Open any card to read the full brief.")}
+${sectionHead("My", "briefs", "The thinking behind the ads. Open any card to read the full brief.")}
     <div class="pf-briefs">
 ${BRIEFS.map(brief).join("\n")}
     </div>
@@ -349,7 +352,7 @@ ${KIND_WORDS.map(([q, n, w]) => `      <figure>
 
 <section class="pf-section">
   <div class="shell">
-    <div class="book__panel reveal">
+    <div class="book__panel reveal" id="lets-talk">
       <svg class="book__waves" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d="M-40 70 C 200 10, 420 150, 640 70 S 980 40, 1040 60"/>
         <path d="M-40 540 C 200 480, 420 610, 640 530 S 980 500, 1040 520"/>
@@ -384,6 +387,8 @@ ${KIND_WORDS.map(([q, n, w]) => `      <figure>
     </div>
   </div>
 </footer>
+
+<a class="pf-float" href="${CALL}" target="_blank" rel="noopener noreferrer">Book Call <span class="arrow" aria-hidden="true">&rarr;</span></a>
 
 <dialog class="pf-box" aria-label="Static ad, full size">
   <button type="button" class="pf-box__close" aria-label="Close">&times;</button>
