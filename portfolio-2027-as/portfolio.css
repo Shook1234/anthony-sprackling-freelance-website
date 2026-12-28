@@ -14,10 +14,10 @@ html { scroll-padding-top: 1.5rem; }
 .pf-intro h1 { margin-top: 1rem; font-size: clamp(1.5rem, 8.8vw, 5.25rem); white-space: nowrap; }
 .pf-intro h1 span { color: var(--blue-soft); }
 .pf-intro__promise { max-width: 38rem; margin: 1.5rem auto 0; font-size: clamp(1.15rem, 2.4vw, 1.45rem); line-height: 1.5; color: rgba(236, 229, 214, 0.85); }
-.pf-drive { display: block; }
+.pf-drive { display: block; margin-top: 0.3em; }
 /* The changing words are stacked in one cell, so the line never shifts */
-.pf-rot { display: inline-grid; text-align: left; }
-.pf-rot b { grid-area: 1 / 1; font-weight: 600; color: var(--blue-soft); white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity 0.28s ease, transform 0.28s ease; }
+.pf-rot { display: inline-grid; margin-left: 0.15em; padding: 0.12em 0.55em 0.16em; border-radius: 0.45em; background: var(--paper); text-align: center; line-height: 1.35; }
+.pf-rot b { grid-area: 1 / 1; font-weight: 600; color: var(--blue); white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity 0.28s ease, transform 0.28s ease; }
 .pf-rot b.is-on { opacity: 1; transform: none; }
 .pf-rot-all { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
