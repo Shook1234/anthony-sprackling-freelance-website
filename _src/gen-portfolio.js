@@ -11,7 +11,7 @@ const { SITE, LINKS, esc, head } = require("./site.js");
 
 const SLUG = "portfolio-2027-as";
 const OUT = path.join(__dirname, "..", SLUG);
-const V = 9; // bump when portfolio.css or portfolio.js changes
+const V = 10; // bump when portfolio.css or portfolio.js changes
 const CALL = "https://calendly.com/anthonysprackling/anthony-30-minute-call";
 const EMAIL = "anthonysprackling@hotmail.com";
 
