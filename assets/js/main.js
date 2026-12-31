@@ -161,6 +161,52 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* ---------- Hero: changing words, a new one every 2.4s ---------- */
+  function initDrive() {
+    var words = document.querySelectorAll(".drive__words b");
+    if (reduceMotion || words.length < 2) return;
+    var current = 0;
+    setInterval(function () {
+      words[current].classList.remove("is-on");
+      current = (current + 1) % words.length;
+      words[current].classList.add("is-on");
+    }, 2400);
+  }
+
+  /* ---------- Winning examples: moving rows + silent videos ---------- */
+  function initAds() {
+    var tracks = document.querySelectorAll(".ads__track");
+    if (!tracks.length || reduceMotion) return;
+
+    tracks.forEach(function (track) {
+      // A second copy makes the loop seamless
+      Array.prototype.slice.call(track.children).forEach(function (item) {
+        var copy = item.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        track.appendChild(copy);
+      });
+      track.classList.add("is-moving");
+    });
+
+    if (!("IntersectionObserver" in window)) return;
+    // Only the videos you can see are loaded and played
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (!entry.isIntersecting) {
+          video.pause();
+          return;
+        }
+        video.muted = true;
+        var playing = video.play();
+        if (playing && playing.catch) playing.catch(function () {});
+      });
+    });
+    document.querySelectorAll(".ads__track video").forEach(function (video) {
+      io.observe(video);
+    });
+  }
+
   /* ---------- Problem: pinned stacking accordion ---------- */
   function initProblem() {
     var section = document.querySelector(".problem");
@@ -168,13 +214,32 @@
     var rows = section.querySelectorAll(".problem-row");
     if (!rows.length) return;
 
-    // No pinning on mobile or with reduced motion: rows stay stacked and open,
+    // No pinning on small screens or with reduced motion: rows stay stacked and open,
     // so the summary box below flows normally instead of overlapping.
-    if (reduceMotion || window.innerWidth < 768) return;
+    if (reduceMotion) return;
 
-    section.classList.add("is-enhanced");
+    // Each drawing plays once, the first time it is on screen
+    var drawings = section.querySelectorAll(".pv");
+    if ("IntersectionObserver" in window) {
+      var seen = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting || section.classList.contains("is-enhanced")) return;
+            entry.target.classList.remove("is-waiting");
+          });
+        },
+        { threshold: 0.4 }
+      );
+      drawings.forEach(function (d) {
+        d.classList.add("is-waiting");
+        seen.observe(d);
+      });
+    }
 
     function update() {
+      var pinned = window.innerWidth >= 900;
+      section.classList.toggle("is-enhanced", pinned);
+      if (!pinned) return;
       var rect = section.getBoundingClientRect();
       var scrollable = section.offsetHeight - window.innerHeight;
       if (scrollable <= 0) return;
@@ -187,6 +252,10 @@
       rows.forEach(function (row, i) {
         row.classList.toggle("is-revealed", i <= active);
         row.classList.toggle("is-active", i === active);
+        // Wait until the section is properly in view before playing the first one
+        if (i === active && drawings[i] && rect.top < window.innerHeight * 0.4) {
+          drawings[i].classList.remove("is-waiting");
+        }
       });
     }
 
@@ -563,7 +632,9 @@
     initAnchors();
     initReveals();
     initHero();
+    initDrive();
     initProblem();
+    initAds();
     initLoop();
     initCarousel();
     initFaq();
