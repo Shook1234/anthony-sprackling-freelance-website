@@ -218,30 +218,51 @@
     // so the summary box below flows normally instead of overlapping.
     if (reduceMotion) return;
 
-    // Each drawing plays once, the first time it is on screen
+    // Each drawing plays from the start every time it appears
     var drawings = section.querySelectorAll(".pv");
+    var playing = -1;
+
+    function rewind(drawing) {
+      drawing.classList.add("is-rewound", "is-waiting");
+      drawing.getBoundingClientRect(); // apply the rewind before it plays again
+      drawing.classList.remove("is-rewound");
+    }
+    function play(drawing) {
+      rewind(drawing);
+      drawing.classList.remove("is-waiting");
+    }
+    drawings.forEach(rewind);
+
+    // Small screens: each drawing sits under its own text
     if ("IntersectionObserver" in window) {
       var seen = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
-            if (!entry.isIntersecting || section.classList.contains("is-enhanced")) return;
-            entry.target.classList.remove("is-waiting");
+            if (section.classList.contains("is-enhanced")) return;
+            var drawing = entry.target;
+            if (!entry.isIntersecting) rewind(drawing);
+            else if (entry.intersectionRatio >= 0.4 && drawing.classList.contains("is-waiting")) play(drawing);
           });
         },
-        { threshold: 0.4 }
+        { threshold: [0, 0.4] }
       );
-      drawings.forEach(function (d) {
-        d.classList.add("is-waiting");
-        seen.observe(d);
+      drawings.forEach(function (drawing) {
+        seen.observe(drawing);
       });
+    } else {
+      drawings.forEach(play);
     }
 
     function update() {
       var pinned = window.innerWidth >= 900;
       section.classList.toggle("is-enhanced", pinned);
-      if (!pinned) return;
+      if (!pinned) {
+        playing = -1;
+        return;
+      }
       var rect = section.getBoundingClientRect();
-      var scrollable = section.offsetHeight - window.innerHeight;
+      var vh = window.innerHeight;
+      var scrollable = section.offsetHeight - vh;
       if (scrollable <= 0) return;
       var progress = Math.min(1, Math.max(0, -rect.top / scrollable));
       var active = Math.min(
@@ -252,11 +273,16 @@
       rows.forEach(function (row, i) {
         row.classList.toggle("is-revealed", i <= active);
         row.classList.toggle("is-active", i === active);
-        // Wait until the section is properly in view before playing the first one
-        if (i === active && drawings[i] && rect.top < window.innerHeight * 0.4) {
-          drawings[i].classList.remove("is-waiting");
-        }
       });
+
+      if (rect.top > vh || rect.bottom < 0) {
+        // Off screen: ready to play again next time
+        if (playing !== -1) drawings.forEach(rewind);
+        playing = -1;
+      } else if (active !== playing && rect.top < vh * 0.4 && rect.bottom > vh * 0.6) {
+        playing = active;
+        if (drawings[active]) play(drawings[active]);
+      }
     }
 
     update();

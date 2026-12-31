@@ -804,16 +804,22 @@ ol {
 .pv-bar { fill: var(--paper-2); }
 .pv-miss { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 
+/* --d is when a piece arrives, --t how long a line takes to draw. Everything
+   starts 0.3s late, so nothing is missed while the picture fades in */
 @media (prefers-reduced-motion: no-preference) {
-  .pv-draw { stroke-dasharray: 1; animation: pv-draw 2.2s ease-in-out var(--d, 0s) both; }
-  .pv-pop { transform-box: fill-box; transform-origin: center; animation: pv-pop 0.5s var(--ease) var(--d, 0s) both; }
-  .pv-wheel { transform-origin: 240px 172px; animation: pv-spin 2.3s cubic-bezier(0.12, 0.7, 0.15, 1) both; }
+  .pv-draw { stroke-dasharray: 1; animation: pv-draw var(--t, 2.2s) ease-in-out calc(0.3s + var(--d, 0s)) both; }
+  .pv-pop { transform-box: fill-box; transform-origin: center; animation: pv-pop 0.55s var(--ease) calc(0.3s + var(--d, 0s)) both; }
+  .pv-wheel { transform-origin: 240px 172px; animation: pv-spin 3.4s cubic-bezier(0.25, 0.5, 0.25, 1) 0.3s both; }
+  .pv-tick { transform-origin: 240px 16px; animation: pv-tick 0.17s ease-in-out 0.3s 16 alternate; }
   /* Held on the first frame until main.js sees it on screen */
   .pv.is-waiting * { animation-play-state: paused; }
+  /* Rewinds a drawing so it can play again */
+  .pv.is-rewound * { animation: none; }
 }
 @keyframes pv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes pv-pop { from { opacity: 0; transform: translateY(10px) scale(0.9); } to { opacity: 1; transform: none; } }
-@keyframes pv-spin { from { transform: rotate(-1215deg); } to { transform: rotate(0deg); } }
+@keyframes pv-pop { from { opacity: 0; transform: translateY(12px) scale(0.85); } to { opacity: 1; transform: none; } }
+@keyframes pv-spin { from { transform: rotate(-1440deg); } to { transform: rotate(0deg); } }
+@keyframes pv-tick { from { transform: none; } to { transform: rotate(-12deg); } }
 
 @media (min-width: 640px) and (max-width: 899px) {
   .problem-row { grid-template-columns: 1fr 17rem; column-gap: 2rem; align-items: center; border-top: 1px solid rgba(15, 30, 70, 0.15); }
